@@ -1,0 +1,328 @@
+import {
+  AccordionEntry,
+  ContactLink,
+  FooterBadge,
+  HeroData,
+  NavLink,
+  PortfolioProfile,
+  Project,
+  SkillCategory,
+  SyntraCategory,
+} from '../models/portfolio.models';
+
+export const PORTFOLIO_PROFILE: PortfolioProfile = {
+  name: 'Wesley Vaes',
+  avatarSrc: 'assets/Foto-VaesWesley-2.jpg',
+  avatarAlt: 'Portretfoto Wesley Vaes',
+  availabilityBadge: 'Beschikbaar voor werkplekleren!',
+};
+
+export const NAV_LINKS: NavLink[] = [
+  { label: 'Over mij', href: '#aboutme', active: true },
+  { label: 'Skills & Tools', href: '#skills' },
+  { label: 'Projecten', href: '#projects' },
+  { label: 'Educatie & Traject', href: '#education' },
+];
+
+export const CONTACT_LINKS: ContactLink[] = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/Janoeszki',
+    icon: 'fa-brands fa-github',
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/wesleyvaes404',
+    icon: 'fa-brands fa-linkedin',
+    external: true,
+  },
+  {
+    label: '+32 (4) 71 48 83 76',
+    href: 'tel:+32471488376',
+    icon: 'fa-solid fa-mobile-screen-button',
+  },
+  {
+    label: 'wesleyvaes@outlook.be',
+    href: 'mailto:wesleyvaes@outlook.be',
+    icon: 'fa-regular fa-envelope',
+  },
+];
+
+export const HERO_DATA: HeroData = {
+  title: 'Wesley Vaes - Full Stack & AI Automation Developer in opleiding',
+  intro:
+    'Voor mijn opleiding ben ik op zoek naar een periode van werkplekleren. In de periode van 29 maart tot en met 14 mei ben ik fulltime beschikbaar om gedurende 235 uur praktijkervaring op te doen op uw werkvloer, mee te draaien met de dagelijkse werking en uw team te ondersteunen.',
+  periodsHeading: 'Periode van werkplekleren',
+  periods: [
+    {
+      title: 'Officiële periode van werkplekleren',
+      period: '12/04 t.e.m. 11/05 (160 uur)',
+    },
+    {
+      title: 'Uitgebreide periode van werkplekleren',
+      period: '29/03 t.e.m. 14/05 (~235 uur)',
+    },
+  ],
+};
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: 'Frontend',
+    icons: ['fa-solid fa-code'],
+    items: [
+      { name: 'JavaScript (JS)' },
+      { name: 'Angular' },
+    ],
+  },
+  {
+    title: 'Backend',
+    icons: ['fa-solid fa-database'],
+    items: [
+      { name: 'PHP (OOP)' },
+      { name: 'Laravel (basiskennis)' },
+      {
+        name: 'Databases',
+        subItems: [
+          'Ontwerp',
+          'Normalisatie',
+          'SQL / MySQL / Relatieve databestanden',
+        ],
+      },
+      { name: "API's & REST-integratie" },
+    ],
+  },
+  {
+    title: 'AI & Automation',
+    icons: ['fa-solid fa-brain', 'fa-solid fa-gears'],
+    items: [
+      { name: 'AI Automation' },
+      { name: 'Agent Orchestration & Harnessing' },
+      { name: 'Forward Deployed Engineering' },
+    ],
+  },
+  {
+    title: 'Methodologie',
+    icons: ['fa-solid fa-chart-diagram'],
+    items: [
+      { name: 'Agile & Scrum' },
+      { name: 'Prince2' },
+    ],
+  },
+];
+
+export const PROJECTS: Project[] = [
+  {
+    title: 'SyntraPXL bal',
+    badge: 'Scratch Project',
+    descriptions: [
+      'Een opdracht waarbij wij bewegende voorwerpen diende in te stellen.',
+    ],
+    imageSrc: 'assets/syntrapxl_bal.png',
+    imageAlt: 'SyntraPXL bal Scratch-project',
+    linkUrl: 'https://scratch.mit.edu/projects/1384123061/',
+    linkLabel: 'Speel SyntraPXL Bal op Scratch',
+  },
+  {
+    title: 'Witch Hunt',
+    badge: 'Scratch Project',
+    descriptions: [
+      'Een opdracht waarbij we een object diende te koppelen aan een besturingsinput. Daarnaast diende wij ook een snelheidswijziging van voorwerpen te configureren.',
+    ],
+    imageSrc: 'assets/witch_hunt.png',
+    imageAlt: 'Witch Hunt Scratch-project',
+    linkUrl: 'https://scratch.mit.edu/projects/1384920378/',
+    linkLabel: 'Speel Witch Hunt op Scratch',
+  },
+  {
+    title: 'Halloween Inschrijvingspagina',
+    badge: 'HTML & CSS',
+    descriptions: [
+      'Één van de eerste opdrachten die wij kregen om HTML & CSS in te oefenen.',
+    ],
+    imageSrc: 'assets/halloween_inschrijvingspagina_template.png',
+    imageAlt: 'Halloween Inschrijvingspagina opdracht',
+    linkUrl: 'https://janoeszki.github.io/halloween_inschrijvingsform/',
+    linkLabel: 'Bezoek de inschrijvingspagina!',
+  },
+  {
+    title: 'Polestar6 Pre-Order Website',
+    badge: 'HTML & CSS',
+    descriptions: [
+      'Onze eerste échte Compound Exercise: Maak een webpagina aan met een inschrijvingsformulier.',
+    ],
+    imageSrc: 'assets/polestar6_template.png',
+    imageAlt: 'Polestar6 pre-order website opdracht',
+    linkUrl: 'https://janoeszki.github.io/polestar6/',
+    linkLabel: 'Bekijk Polestar6 live demo',
+  },
+  {
+    title: 'Examen - Griezelnacht',
+    badge: 'HTML, CSS & Bootstrap',
+    descriptions: [
+      'Examen Fundamentals & tooling, voor deze opdracht diende wij een webpagina uit te werken voor een griezelnacht gebruikmakende van alles wat we geleerd hebben.',
+      'Voor dit examen behaalde ik 83/100.',
+    ],
+    imageSrc: 'assets/examen_griezelnacht_template.png',
+    imageAlt: 'Examen - Griezelnacht opdracht',
+    linkUrl: 'https://janoeszki.github.io/examen_griezelnacht/',
+    linkLabel: 'Bekijk de Griezelnacht webpagina!',
+  },
+  {
+    title: "Santa's Workshop",
+    badge: 'Antigravity & Three.js',
+    descriptions: [
+      'De eerste opdracht met Antigravity in Three.js. Om dit project tot stand te brengen zorgde ik ervoor dat een zwaar Agentmodel een plan opmaakte, om deze vervolgens door andere, lichtere modellen, te laten uitvoeren.',
+    ],
+    imageSrc: 'assets/santa-workshop_template.png',
+    imageAlt: "Santa's Workshop project",
+    linkUrl: 'https://janoeszki.github.io/antigravity_three.js_santa-workshop/',
+    linkLabel: "Bezoek Santa's Workshop",
+  },
+  {
+    title: 'Dungeon Delver - Chronicles of Phusza',
+    badge: 'Antigravity & Three.js',
+    descriptions: [
+      'Een tweede opdracht met Antigravity in Three.js. Ook hier maakte ik gebruik van Architect & Building Crew methodiek.',
+    ],
+    imageSrc: 'assets/dungeon-delver_template.png',
+    imageAlt: 'Dungeon Delver - Chronicles of Phusza project',
+    linkUrl: 'https://dungeon-delver-janoeszki.vercel.app/',
+    linkLabel: 'Speel Dungeon Delver - Chronicles of Phusza',
+  },
+];
+
+export const HIGHER_EDUCATION: AccordionEntry[] = [
+  {
+    header: '2016 - 2018 | Educatieve Bachelor: Lerarenopleiding Secundair Onderwijs (PXL)',
+    subtitle: '132 verworven Studiepunten',
+    open: true,
+    items: [
+      {
+        label: 'Microsoft Office',
+        children: ['Word', 'Excel', 'PowerPoint', 'Outlook'],
+      },
+      { label: 'Planmatig werken' },
+    ],
+  },
+  {
+    header: '2018 - 2022 | Educatieve Bachelor: Lerarenopleiding Kleuteronderwijs (PXL)',
+    subtitle: '93 verworven Studiepunten',
+    items: [
+      { label: 'Coaching (basis)' },
+      { label: 'Planmatig werken' },
+    ],
+  },
+  {
+    header: '2022 - 2023 | Professionele Bachelor: Sociaal Werk (PXL)',
+    subtitle: '38 verworven Studiepunten',
+    items: [
+      { label: 'Telefoon-etiquette (basis)' },
+      { label: 'Gepaste handelingen in conflictsituaties' },
+    ],
+  },
+];
+
+export const WORK_EXPERIENCE: AccordionEntry[] = [
+  {
+    header: 'Oktober 2023 - Februari 2025 (Voltijds) | Bpost Group',
+    subtitle: 'Commercieel Medewerker - Interventieteam, Cluster Mol',
+    open: true,
+    items: [
+      { label: 'Klantgerichtheid' },
+      { label: 'Zorgvuldig omgaan met gevoelige gegevens' },
+      { label: 'Organisatie eenmanskantoor (stock, onderhoud, fondsenbeheer)' },
+    ],
+  },
+  {
+    header: 'Augustus 2025 - April 2026 (Voltijds) | WEngage Hasselt',
+    subtitle: 'Adviseur Onroerende Voorheffing, Verkeersbelasting & immoweb',
+    items: [
+      { label: 'Administratieve dossieropvolging' },
+      { label: 'Professionele telefoon etiquette' },
+      { label: 'Professionele communicatie (mail)' },
+      { label: 'Burger- en servicegericht denken als handelen' },
+    ],
+  },
+];
+
+export const SYNTRAPXL_SKILLS: SyntraCategory[] = [
+  {
+    title: 'Frontend',
+    open: true,
+    items: [
+      { name: 'JavaScript (JS)', proficiency: 'untrained' },
+      { name: 'Angular', proficiency: 'untrained' },
+    ],
+  },
+  {
+    title: 'Backend',
+    items: [
+      { name: 'PHP (OOP)', proficiency: 'untrained' },
+      { name: 'Laravel (basiskennis)', proficiency: 'untrained' },
+      {
+        name: 'Databases',
+        children: [
+          { name: 'Ontwerp', proficiency: 'untrained' },
+          { name: 'Normalisatie', proficiency: 'expert' },
+          { name: 'SQL/ MySQL / Relatieve databestanden', proficiency: 'trained' },
+        ],
+      },
+      { name: "API's & REST-integratie", proficiency: 'untrained' },
+    ],
+  },
+  {
+    title: 'AI & Automation',
+    items: [
+      { name: 'AI Automation', proficiency: 'untrained' },
+      { name: 'Agent Orchestration & Harnessing', proficiency: 'untrained' },
+      { name: 'Forward Deployed Engineering', proficiency: 'untrained' },
+    ],
+  },
+  {
+    title: 'Methodologie',
+    items: [
+      { name: 'Agile & Scrum', proficiency: 'trained' },
+      { name: 'Prince2', proficiency: 'untrained' },
+    ],
+  },
+];
+
+export const FOOTER_LINKS: ContactLink[] = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/Janoeszki',
+    icon: 'fa-brands fa-github',
+    external: true,
+  },
+  {
+    label: ' LinkedIn',
+    href: 'https://www.linkedin.com/in/wesleyvaes404',
+    icon: 'fa-brands fa-linkedin',
+    external: true,
+  },
+  {
+    label: '3970, Leopoldsburg',
+    href: 'https://www.google.com/maps/search/?api=1&query=Leopoldsburg+Belgium',
+    icon: 'fa-solid fa-location-dot',
+    external: true,
+    rel: 'noreferrer',
+  },
+  {
+    label: '+32 (4) 71 48 83 76',
+    href: 'tel:+32471488376',
+    icon: 'fa-solid fa-mobile-screen-button',
+  },
+  {
+    label: 'wesleyvaes@outlook.be',
+    href: 'mailto:wesleyvaes@outlook.be',
+    icon: 'fa-regular fa-envelope',
+  },
+];
+
+export const FOOTER_BADGE: FooterBadge = {
+  href: 'https://madewithjev.com/free-tools/ai-slop-detector/report/janoeszki.github.io~f362b0',
+  imageSrc: 'https://madewithjev.com/free-tools/ai-slop-detector/badge/janoeszki.github.io~f362b0',
+  alt: '38% AI slop, checked by Jev',
+  height: 20,
+};

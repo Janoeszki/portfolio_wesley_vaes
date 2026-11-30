@@ -1,0 +1,105 @@
+import { TestBed } from '@angular/core/testing';
+import {
+  HIGHER_EDUCATION,
+  SYNTRAPXL_SKILLS,
+  WORK_EXPERIENCE,
+} from '../../data/portfolio.data';
+import { Education } from './education';
+
+describe('Education', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Education],
+    }).compileComponents();
+  });
+
+  it('should create the component', () => {
+    const fixture = TestBed.createComponent(Education);
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should render all 3 accordion groups with native name attributes and expected counts', async () => {
+    const fixture = TestBed.createComponent(Education);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('h2#education.h1')?.textContent?.trim()).toBe('Educatie & Traject');
+
+    const subheadings = Array.from(el.querySelectorAll('h3.h2')).map((h) =>
+      h.textContent?.trim(),
+    );
+    expect(subheadings).toEqual([
+      'Studies hoger onderwijs',
+      'Werkervaring',
+      'SyntraPXL',
+    ]);
+
+    const accordions = el.querySelectorAll('.accordion');
+    expect(accordions.length).toBe(3);
+
+    const educatieItems = el.querySelectorAll('details.accordion-item[name="educatie"]');
+    const werkervaringItems = el.querySelectorAll(
+      'details.accordion-item[name="werkervaring"]',
+    );
+    const syntraItems = el.querySelectorAll('details.accordion-item[name="syntrapxl"]');
+
+    expect(educatieItems.length).toBe(HIGHER_EDUCATION.length);
+    expect(werkervaringItems.length).toBe(WORK_EXPERIENCE.length);
+    expect(syntraItems.length).toBe(SYNTRAPXL_SKILLS.length);
+  });
+
+  it('should open only the first details item by default in each group', async () => {
+    const fixture = TestBed.createComponent(Education);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    for (const groupName of ['educatie', 'werkervaring', 'syntrapxl']) {
+      const items = Array.from(
+        el.querySelectorAll<HTMLDetailsElement>(`details.accordion-item[name="${groupName}"]`),
+      );
+      expect(items[0].open).toBe(true);
+      for (const item of items.slice(1)) {
+        expect(item.open).toBe(false);
+      }
+    }
+  });
+
+  it('should render nested lists for Microsoft Office and SyntraPXL Databases', async () => {
+    const fixture = TestBed.createComponent(Education);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const firstEducatie = el.querySelector('details.accordion-item[name="educatie"]');
+    const officeNested = firstEducatie?.querySelectorAll('.accordion-body > ul > li > ul > li');
+    expect(Array.from(officeNested ?? []).map((li) => li.textContent?.trim())).toEqual([
+      'Word',
+      'Excel',
+      'PowerPoint',
+      'Outlook',
+    ]);
+
+    const syntraItems = el.querySelectorAll('details.accordion-item[name="syntrapxl"]');
+    const backendSyntra = syntraItems[1];
+    const dbNested = backendSyntra?.querySelectorAll('.accordion-body > ul > li > ul > li');
+    expect(dbNested?.length).toBe(3);
+  });
+
+  it('should render proficiency badges badge-u, badge-t, and badge-e in SyntraPXL', async () => {
+    const fixture = TestBed.createComponent(Education);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const syntraAccordion = el.querySelectorAll('.accordion')[2];
+    const untrained = syntraAccordion.querySelectorAll('.badge-u');
+    const trained = syntraAccordion.querySelectorAll('.badge-t');
+    const expert = syntraAccordion.querySelectorAll('.badge-e');
+
+    expect(untrained.length).toBeGreaterThan(0);
+    expect(trained.length).toBeGreaterThan(0);
+    expect(expert.length).toBeGreaterThan(0);
+
+    expect(untrained[0].textContent?.trim()).toBe('Untrained');
+    expect(trained[0].textContent?.trim()).toBe('Trained');
+    expect(expert[0].textContent?.trim()).toBe('Expert');
+  });
+});

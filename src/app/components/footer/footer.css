@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+footer.navbar {
+  padding-top: 69px;
+}
+
+footer .nav {
+  gap: 1rem;
+  border-top: 1px solid #31373d;
+  width: 100%;
+  justify-content: space-evenly;
+  align-items: center;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+footer .nav a {
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+footer .nav a:hover,
+footer .nav a:focus-visible {
+  color: #8ab4f8;
+  border: 2px solid;
+}

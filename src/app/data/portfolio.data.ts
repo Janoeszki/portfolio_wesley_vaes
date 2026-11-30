@@ -323,6 +323,6 @@ export const FOOTER_LINKS: ContactLink[] = [
 export const FOOTER_BADGE: FooterBadge = {
   href: 'https://madewithjev.com/free-tools/ai-slop-detector/report/janoeszki.github.io~f362b0',
   imageSrc: 'https://madewithjev.com/free-tools/ai-slop-detector/badge/janoeszki.github.io~f362b0',
-  alt: '38% AI slop, checked by Jev',
+  alt: '30% AI slop, checked by Jev',
   height: 20,
 };

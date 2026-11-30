@@ -1,0 +1,28 @@
+<footer class="navbar">
+  <ul class="nav flex-row">
+    @for (link of footerLinks; track link.href) {
+      <li class="footer-item">
+        <a
+          [href]="link.href"
+          [attr.target]="link.external ? '_blank' : null"
+          [attr.rel]="link.external ? 'noopener noreferrer' : null"
+        >
+          <i [class]="link.icon" aria-hidden="true"></i> {{ link.label.trim() }}
+        </a>
+      </li>
+    }
+    <li>
+      <a
+        [href]="footerBadge.href"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          [src]="footerBadge.imageSrc"
+          [alt]="footerBadge.alt"
+          [attr.height]="footerBadge.height"
+        >
+      </a>
+    </li>
+  </ul>
+</footer>

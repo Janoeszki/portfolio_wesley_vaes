@@ -1,0 +1,35 @@
+<div
+  id="imagePopupModal"
+  class="image-popup-overlay"
+  [class.is-open]="project() !== null"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-hidden]="project() === null"
+  aria-labelledby="imagePopupTitle"
+  (click)="onOverlayClick($event)"
+>
+  <div class="image-popup-content">
+    <div class="image-popup-header">
+      <h5 id="imagePopupTitle" class="image-popup-title">{{ project()?.title ?? '' }}</h5>
+      <button
+        #closeBtn
+        type="button"
+        class="image-popup-close"
+        aria-label="Sluiten"
+        (click)="close()"
+      >
+        &times;
+      </button>
+    </div>
+    <div class="image-popup-body">
+      @if (project(); as current) {
+        <img
+          id="imagePopupImg"
+          class="image-popup-img"
+          [src]="current.imageSrc"
+          [alt]="current.imageAlt"
+        >
+      }
+    </div>
+  </div>
+</div>

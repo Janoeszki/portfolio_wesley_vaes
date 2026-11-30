@@ -1,0 +1,21 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.accordion-item {
+  color: #e6edf3;
+  background-color: #161b22;
+  border: 1px solid #31373d;
+  padding: 4px 12px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.accordion-header {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  cursor: pointer;
+}

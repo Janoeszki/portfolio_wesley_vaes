@@ -1,0 +1,18 @@
+.intern-periods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1.25rem;
+}
+
+.intern-periods .intern-period-box {
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid #31373d;
+  border-radius: 4px;
+  background-color: #161b22;
+}
+
+.intern-periods p {
+  margin: 2px 0;
+}

@@ -1,0 +1,67 @@
+<section class="projects">
+  <div class="line"></div>
+
+  <h2 id="projects" class="h1">Projecten &amp; Opdrachten</h2>
+
+  <div id="carouselMultiple" class="carousel slide">
+    <div class="carousel-viewport">
+      <div class="carousel-inner" [style.transform]="'translateX(-' + translateX() + 'px)'">
+        @for (project of projects; track project.title; let i = $index) {
+          <div #carouselItem class="carousel-item" [class.active]="i === currentIndex()">
+            <div
+              class="card"
+              role="button"
+              tabindex="0"
+              (click)="onCardClick($event, project)"
+              (keydown)="onCardKeydown($event, project)"
+            >
+              <div class="card-body">
+                <div class="card-badges">
+                  <span class="badge-e">{{ project.badge }}</span>
+                </div>
+                <h5 class="card-title">{{ project.title }}</h5>
+                @for (desc of project.descriptions; track desc) {
+                  <p class="card-text">{{ desc }}</p>
+                }
+                <img class="card-image" [src]="project.imageSrc" [alt]="project.imageAlt">
+                <a
+                  [href]="project.linkUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  {{ project.linkLabel }}
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button
+        class="btn-icon btn-sm"
+        type="button"
+        [disabled]="!canGoPrev()"
+        (click)="prev()"
+        style="--bs-carousel-control-icon-width: 1rem;"
+      >
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="btn-icon btn-sm"
+        type="button"
+        [disabled]="!canGoNext()"
+        (click)="next()"
+        style="--bs-carousel-control-icon-width: 1rem;"
+      >
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<app-image-lightbox [project]="selectedProject()" (closed)="onLightboxClosed()" />

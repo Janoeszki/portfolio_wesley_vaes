@@ -8,24 +8,53 @@
 
 ## Tech Stack & Tools
 
-* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5, Font Awesome
+* **Frontend:** Angular 22.3.0 (zoneless, standalone components, signals, `ChangeDetectionStrategy.OnPush`), TypeScript, HTML5, CSS3, Bootstrap 5 CSS, Font Awesome
+* **Testing:** Vitest & jsdom (`ng test`)
 * **AI & Agent Orchestration:** Multi-Agent Orchestration & Harnessing (Plan/Execute workflow with specialized subagents)
-* **Project Management & Git:** Git Branching Workflow & GitHub Pages
+* **Project Management & Deployment:** Git Branching Workflow & GitHub Actions -> GitHub Pages
+
+---
+
+## Project Structure
+
+* `src/app/models/portfolio.models.ts` - Typed interfaces and proficiency badge mappings
+* `src/app/data/portfolio.data.ts` - Centralized Dutch portfolio content and relative asset paths
+* `src/app/components/` - Standalone OnPush section components:
+  * `navbar/` - Sticky navigation bar, signal-driven Contact dropdown, and mobile menu toggle
+  * `hero/` - Introduction and internship availability periods
+  * `skills/` - Skill category cards with nested backend items
+  * `projects-carousel/` - Responsive multi-item project carousel with keyboard navigation
+  * `image-lightbox/` - Centered project preview modal with focus restoration and Escape handling
+  * `education/` - Native `<details>` / `<summary>` accordions for education, work experience, and SyntraPXL proficiency badges
+  * `footer/` - Contact links and MadeWithJev badge
+* `public/assets/` - Portfolio portrait and project preview images served at `assets/*`
+* `.github/workflows/deploy.yml` - Automated build and deploy pipeline for GitHub Pages
+* [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) - Beginner-friendly file-by-file walkthrough of the Angular 22 architecture and data flow
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm start                # Start local dev server (ng serve)
+npx ng test --watch=false # Run Vitest unit tests once
+npm run build            # Production build to dist/portfolio-wesley-vaes/browser
+```
 
 ---
 
 ## Important Functionalities
 
-* **CSS & Layout**
-  * Flexible viewstate (desktop & smartphone)
-    * Large desktop screen: `992px` breakpoint added
-  * Creation of `styles.css` file for separation of code & styling
-    * Learned that ordering `<link>` tags is important!
-  * **Card-format:** Styling in card-format for *'Skills & Tools'* & *'Projecten & Opdrachten'* sections
-  * **Accordion-format:** Styling in native `<details>` / `<summary>` accordions for *'Educatie & Traject'* section
-  * **Projecten & Opdrachten (Multi-item Carousel & Image Pop-up):**
-    * Responsive multi-item carousel (`carousel.js`) showcasing *SyntraPXL bal*, *Witch Hunt*, *Polestar6 Pre-Order Website*, and *Dungeon Delver - Chronicles of Phusza*
-    * **Interactive Card & Pop-up Lightbox:** Card thumbnails are hidden inside the cards; hovering or focusing highlights the entire card, and clicking a card opens its project image in a centered pop-up modal (while keeping the project action button independent)
+* **Zoneless Angular 22 Architecture & Scoped CSS**
+  * Standalone components with `ChangeDetectionStrategy.OnPush`, Angular signals, and native `@for` / `@if` control flow
+  * Shared dark-theme design tokens and global typography in `src/styles.css` layered after Bootstrap 5 CSS
+  * Component-scoped styles for navbar, hero, skills, carousel, lightbox, accordions, and footer
+* **Projecten & Opdrachten (Multi-item Carousel & Image Lightbox):**
+  * Responsive multi-item carousel (`ProjectsCarousel`) showcasing *SyntraPXL bal*, *Witch Hunt*, *Halloween Inschrijvingspagina*, *Polestar6 Pre-Order Website*, *Examen - Griezelnacht*, *Santa's Workshop*, and *Dungeon Delver - Chronicles of Phusza*
+  * **Interactive Card & Pop-up Lightbox (`ImageLightbox`):** Card thumbnails are hidden inside the cards; hovering or focusing highlights the entire card, and clicking a card or pressing Enter/Space opens its project image in a centered modal (while keeping the project action button independent)
+* **Educatie & Traject Accordions:**
+  * Native `<details>` / `<summary>` accordions for *Studies hoger onderwijs*, *Werkervaring*, and *SyntraPXL* proficiency badges (`Untrained`, `Trained`, `Expert`)
 
 ---
 
@@ -38,14 +67,9 @@ As part of the **AI & Automation** track (*Agent Orchestration & Harnessing*), t
    * **Execution Agent:** Applies targeted, deterministic refactoring steps and coordinates specialized subagents.
 
 2. **Specialized Subagent Pipeline**
-   * **Research Agent (*HTML & CSS Redundancy Auditor*):** Audits `index.html` and `styles.css` for duplicate CSS declaration blocks, dead selectors/variables, repeated inline styles, and semantic HTML issues.
-   * **Performance Optimizer Agent (*Frontend & Asset Optimizer*):** Evaluates CSS specificity, resource loading, responsive breakpoints, and image attributes while preserving the dark-theme design without extra build tools.
-   * **Browser QA Agent (*Portfolio Visual QA Verifier*):** Verifies the rendered site against a local HTTP server across desktop (`1280x800`) and mobile (`375x812`) viewports—testing navbar dropdowns, card alignment, `<details>` accordions, badge colors, and zero horizontal overflow.
-
-3. **Key Improvements Delivered**
-   * **CSS Deduplication (~34% line reduction in `styles.css`):** Consolidated repeated badge rules (`.badge`, `.badge-u`, `.badge-t`, `.badge-e`), merged duplicate navbar and interactive link hover/focus rules, and removed unused Bootstrap accordion variables and dead selectors.
-   * **Semantic & Accessible HTML (`index.html`):** Removed repeated inline `style="width: 18rem;"` attributes, fixed container `<div>` and list (`<ul>`/`<li>`) nesting, resolved duplicate IDs, set `<html lang="nl">`, and added descriptive `alt` text to all images.
-   * **Interactive Project Carousel & Image Lightbox (`carousel.js`, `styles.css`, `index.html`):** Added keyboard-accessible, hover-highlighted project cards that open each project's preview image in a centered modal overlay on click.
+   * **Research Agent (*HTML & CSS Redundancy Auditor*):** Audits templates and stylesheets for duplicate CSS declaration blocks, dead selectors/variables, repeated inline styles, and semantic HTML issues.
+   * **Performance Optimizer Agent (*Frontend & Asset Optimizer*):** Evaluates CSS specificity, resource loading, responsive breakpoints, and image attributes while preserving the dark-theme design.
+   * **Browser QA Agent (*Portfolio Visual QA Verifier*):** Verifies the rendered site across desktop (`1280x800`) and mobile (`375x812`) viewports, testing navbar dropdowns, card alignment, `<details>` accordions, badge colors, and zero horizontal overflow.
 
 ---
 

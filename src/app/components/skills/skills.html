@@ -1,0 +1,35 @@
+<section class="skills">
+  <div class="line"></div>
+
+  <h2 id="skills" class="h1">Skills &amp; Tools</h2>
+  <h3 class="h2">Beheersde Skills &amp; Tools bij aanvang werkplekleren</h3>
+
+  <div class="skill-cards">
+    @for (category of categories; track category.title) {
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">
+            @for (icon of category.icons; track icon) {
+              <i [class]="icon" aria-hidden="true"></i>
+            }
+            {{ category.title }}
+          </h5>
+          <ul>
+            @for (item of category.items; track item.name) {
+              <li>
+                {{ item.name }}
+                @if (item.subItems?.length) {
+                  <ul>
+                    @for (subItem of item.subItems; track subItem) {
+                      <li>{{ subItem }}</li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+</section>

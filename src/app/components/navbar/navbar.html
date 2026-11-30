@@ -1,0 +1,71 @@
+<nav class="navbar sticky-top navbar-expand-lg">
+  <div class="container-fluid">
+    <img
+      class="avatar-img"
+      [src]="profile.avatarSrc"
+      [alt]="profile.avatarAlt"
+      width="50"
+      height="50"
+    >
+
+    <span class="navbar-brand">{{ profile.name }}</span>
+
+    <div class="collapse navbar-collapse" [class.show]="isMenuOpen()" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        @for (link of navLinks; track link.href) {
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [class.active]="activeSection() === link.href"
+              [attr.aria-current]="activeSection() === link.href ? 'page' : null"
+              [href]="link.href"
+              (click)="selectSection(link.href)"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+
+        <li class="nav-item dropdown" [class.show]="isContactOpen()">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            [attr.aria-expanded]="isContactOpen()"
+            (click)="toggleContact($event)"
+          >
+            Contact
+          </a>
+          <ul class="dropdown-menu" [class.show]="isContactOpen()">
+            @for (item of contactLinks; track item.href) {
+              <li>
+                <a
+                  class="dropdown-item"
+                  [href]="item.href"
+                  [attr.target]="item.external ? '_blank' : null"
+                  [attr.rel]="item.external ? 'noopener noreferrer' : null"
+                  (click)="closeMenus()"
+                >
+                  <i [class]="item.icon" aria-hidden="true"></i> {{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <span class="badge">{{ profile.availabilityBadge }}</span>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleMenu()"
+      aria-controls="navbarNavDropdown"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>

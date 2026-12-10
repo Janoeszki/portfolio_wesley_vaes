@@ -35,6 +35,11 @@
   --radius-pill: 999px;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -56,6 +61,7 @@ h3,
   color: var(--text-primary);
   font-weight: 700;
   letter-spacing: -0.015em;
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -72,6 +78,7 @@ p {
   color: var(--text-secondary);
   max-width: 72ch;
   line-height: 1.65;
+  overflow-wrap: break-word;
 }
 
 .line {
@@ -139,6 +146,7 @@ p {
   border-radius: var(--radius-btn);
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: normal;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -209,4 +217,14 @@ a {
 [id="internship"],
 [id="education"] {
   scroll-margin-top: 72px;
+}
+
+@media (max-width: 600px) {
+  section {
+    padding: 0 14px;
+  }
+
+  .line {
+    margin: 32px 0 20px;
+  }
 }

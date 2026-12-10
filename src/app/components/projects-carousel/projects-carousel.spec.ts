@@ -51,13 +51,14 @@ describe('ProjectsCarousel', () => {
     expect(getButtons()[0].disabled).toBe(true);
     expect(getButtons()[4].disabled).toBe(false);
 
-    // Click Volgende -> page 2 (3 projects)
+    // Click Volgende -> page 2 (3 projects) with slide-next animation class
     getButtons()[4].click();
     await fixture.whenStable();
     expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(3);
     expect(getButtons()[2].getAttribute('aria-current')).toBe('page');
     expect(getButtons()[0].disabled).toBe(false);
     expect(getButtons()[4].disabled).toBe(false);
+    expect(root.querySelector('.projects-grid')?.className).toContain('slide-next-');
 
     // Click page 3 -> remaining 2 projects
     getButtons()[3].click();
@@ -66,11 +67,12 @@ describe('ProjectsCarousel', () => {
     expect(getButtons()[3].getAttribute('aria-current')).toBe('page');
     expect(getButtons()[4].disabled).toBe(true);
 
-    // Click Vorige -> back to page 2
+    // Click Vorige -> back to page 2 with slide-prev animation class
     getButtons()[0].click();
     await fixture.whenStable();
     expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(3);
     expect(getButtons()[2].getAttribute('aria-current')).toBe('page');
+    expect(root.querySelector('.projects-grid')?.className).toContain('slide-prev-');
   });
 
   it('filters projects accurately and resets pagination to page 1', async () => {

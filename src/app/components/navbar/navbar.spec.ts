@@ -16,11 +16,13 @@ describe('Navbar', () => {
     host = fixture.nativeElement as HTMLElement;
   });
 
-  it('renders brand as span (not h1), avatar, nav links, and availability badge', () => {
+  it('renders brand as span (not h1), avatar, nav links, and omits monogram and availability badge', () => {
     const brand = host.querySelector('.navbar-brand');
     expect(brand?.tagName).toBe('SPAN');
     expect(brand?.textContent?.trim()).toBe(PORTFOLIO_PROFILE.name);
     expect(host.querySelector('h1')).toBeNull();
+    expect(host.querySelector('.brand-monogram')).toBeNull();
+    expect(host.querySelector('.badge')).toBeNull();
 
     const avatar = host.querySelector<HTMLImageElement>('img.avatar-img');
     expect(avatar?.getAttribute('src')).toBe(PORTFOLIO_PROFILE.avatarSrc);
@@ -30,19 +32,6 @@ describe('Navbar', () => {
     expect(navLinks.map((el) => el.textContent?.trim())).toEqual(NAV_LINKS.map((l) => l.label));
     expect(navLinks[0].classList.contains('active')).toBe(true);
     expect(navLinks[0].getAttribute('aria-current')).toBe('page');
-
-    const badge = host.querySelector<HTMLAnchorElement>('a.badge');
-    expect(badge?.tagName).toBe('A');
-    expect(badge?.getAttribute('href')).toBe('#internship');
-    expect(badge?.textContent?.trim()).toBe(PORTFOLIO_PROFILE.availabilityBadge);
-  });
-
-  it('updates activeSection when availability badge link is clicked', () => {
-    const badge = host.querySelector<HTMLAnchorElement>('a.badge')!;
-    badge.click();
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance.activeSection()).toBe('#internship');
   });
 
   it('toggles mobile collapse menu and updates aria-expanded', () => {

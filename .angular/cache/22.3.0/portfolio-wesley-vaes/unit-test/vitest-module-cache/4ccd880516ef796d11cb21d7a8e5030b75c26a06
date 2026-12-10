@@ -1,0 +1,154 @@
+__vite_ssr_exportName__("ImageLightbox", () => { try { return ImageLightbox } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","afterRenderEffect","input","output","viewChild"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// src/app/components/image-lightbox/image-lightbox.ts
+
+
+var _c0 = ["closeBtn"];
+function ImageLightbox_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275domElement(0, "img", 7);
+  };
+  if (rf & 2) {
+    const current_r1 = ctx;
+    __vite_ssr_import_1__.\u0275\u0275domProperty("src", current_r1.imageSrc)("alt", current_r1.imageAlt);
+  }
+}
+var ImageLightbox = class _ImageLightbox {
+  project = (0,__vite_ssr_import_0__.input)(
+    null,
+    ...ngDevMode ? [{ debugName: "project" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  closed = (0,__vite_ssr_import_0__.output)();
+  closeBtn = (0,__vite_ssr_import_0__.viewChild)(
+    "closeBtn",
+    ...ngDevMode ? [{ debugName: "closeBtn" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  wasOpen = false;
+  constructor() {
+    (0,__vite_ssr_import_0__.afterRenderEffect)(() => {
+      const isOpen = this.project() !== null;
+      if (isOpen && !this.wasOpen) {
+        this.closeBtn()?.nativeElement.focus();
+      };
+      this.wasOpen = isOpen;
+    });
+  }
+  onEscapeKey() {
+    if (this.project() !== null) {
+      this.close();
+    }
+  }
+  onOverlayClick(event) {
+    if (this.project() !== null && event.target === event.currentTarget) {
+      this.close();
+    }
+  }
+  close() {
+    this.closed.emit();
+  }
+  static \u0275fac = function ImageLightbox_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ImageLightbox)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275defineComponent({ type: _ImageLightbox, selectors: [["app-image-lightbox"]], viewQuery: function ImageLightbox_Query(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_1__.\u0275\u0275viewQuerySignal(ctx.closeBtn, _c0, 5);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_1__.\u0275\u0275queryAdvance();
+    }
+  }, hostBindings: function ImageLightbox_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_1__.\u0275\u0275listener("keydown.escape", function ImageLightbox_keydown_escape_HostBindingHandler() {
+        return ctx.onEscapeKey();
+      }, __vite_ssr_import_1__.\u0275\u0275resolveDocument);
+    }
+  }, inputs: { project: [1, "project"] }, outputs: { closed: "closed" }, decls: 10, vars: 5, consts: [["closeBtn", ""], ["id", "imagePopupModal", "role", "dialog", "aria-modal", "true", "aria-labelledby", "imagePopupTitle", 1, "image-popup-overlay", 3, "click"], [1, "image-popup-content"], [1, "image-popup-header"], ["id", "imagePopupTitle", 1, "image-popup-title"], ["type", "button", "aria-label", "Sluiten", 1, "image-popup-close", 3, "click"], [1, "image-popup-body"], ["id", "imagePopupImg", 1, "image-popup-img", 3, "src", "alt"]], template: function ImageLightbox_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_1__.\u0275\u0275domElementStart(0, "div", 1);
+      __vite_ssr_import_1__.\u0275\u0275domListener("click", function ImageLightbox_Template_div_click_0_listener($event) {
+        return ctx.onOverlayClick($event);
+      });
+      __vite_ssr_import_1__.\u0275\u0275domElementStart(1, "div", 2)(2, "div", 3)(3, "h5", 4);
+      __vite_ssr_import_1__.\u0275\u0275text(4);
+      __vite_ssr_import_1__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_1__.\u0275\u0275domElementStart(5, "button", 5, 0);
+      __vite_ssr_import_1__.\u0275\u0275domListener("click", function ImageLightbox_Template_button_click_5_listener() {
+        return ctx.close();
+      });
+      __vite_ssr_import_1__.\u0275\u0275text(7, " \xD7 ");
+      __vite_ssr_import_1__.\u0275\u0275domElementEnd()();
+      __vite_ssr_import_1__.\u0275\u0275domElementStart(8, "div", 6);
+      __vite_ssr_import_1__.\u0275\u0275conditionalCreate(9, ImageLightbox_Conditional_9_Template, 1, 2, "img", 7);
+      __vite_ssr_import_1__.\u0275\u0275domElementEnd()()();
+    };
+    if (rf & 2) {
+      let tmp_4_0;
+      __vite_ssr_import_1__.\u0275\u0275classProp("is-open", ctx.project() !== null);
+      __vite_ssr_import_1__.\u0275\u0275attribute("aria-hidden", ctx.project() === null);
+      __vite_ssr_import_1__.\u0275\u0275advance(4);
+      __vite_ssr_import_1__.\u0275\u0275textInterpolate(ctx.project()?.title ?? "");
+      __vite_ssr_import_1__.\u0275\u0275advance(5);
+      __vite_ssr_import_1__.\u0275\u0275conditional((tmp_4_0 = ctx.project()) ? 9 : -1, tmp_4_0);
+    }
+  }, styles: ["\n.image-popup-overlay[_ngcontent-%COMP%] {\n  position: fixed;\n  inset: 0;\n  z-index: 2000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 1.5rem;\n  background-color: rgba(1, 4, 9, 0.82);\n  -webkit-backdrop-filter: blur(3px);\n  backdrop-filter: blur(3px);\n  opacity: 0;\n  visibility: hidden;\n  pointer-events: none;\n  transition: opacity 0.2s ease, visibility 0.2s ease;\n}\n.image-popup-overlay.is-open[_ngcontent-%COMP%] {\n  opacity: 1;\n  visibility: visible;\n  pointer-events: auto;\n}\n.image-popup-content[_ngcontent-%COMP%] {\n  background-color: #161b22;\n  border: 1px solid #31373d;\n  border-radius: 8px;\n  max-width: min(860px, 92vw);\n  max-height: 90vh;\n  width: fit-content;\n  display: flex;\n  flex-direction: column;\n  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);\n  transform: scale(0.95);\n  transition: transform 0.2s ease;\n  overflow: hidden;\n}\n.image-popup-overlay.is-open[_ngcontent-%COMP%]   .image-popup-content[_ngcontent-%COMP%] {\n  transform: scale(1);\n}\n.image-popup-header[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 1px solid #31373d;\n  background-color: #0d1117;\n}\n.image-popup-title[_ngcontent-%COMP%] {\n  margin: 0;\n  font-size: 1.05rem;\n  color: #e6edf3;\n}\n.image-popup-close[_ngcontent-%COMP%] {\n  background: transparent;\n  border: 1px solid transparent;\n  border-radius: 4px;\n  color: #8b949e;\n  font-size: 1.5rem;\n  line-height: 1;\n  width: 2rem;\n  height: 2rem;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  transition:\n    color 0.15s ease,\n    border-color 0.15s ease,\n    background-color 0.15s ease;\n}\n.image-popup-close[_ngcontent-%COMP%]:hover, \n.image-popup-close[_ngcontent-%COMP%]:focus-visible {\n  color: #ffffff;\n  background-color: #213556;\n  border-color: #8ab4f8;\n  outline: none;\n}\n.image-popup-body[_ngcontent-%COMP%] {\n  padding: 1rem;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  overflow: auto;\n}\n.image-popup-img[_ngcontent-%COMP%] {\n  display: block;\n  max-width: 100%;\n  max-height: calc(90vh - 5.5rem);\n  width: auto;\n  height: auto;\n  object-fit: contain;\n  border-radius: 4px;\n  border: 1px solid #31373d;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadata(ImageLightbox, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{ selector: "app-image-lightbox", standalone: true, changeDetection: __vite_ssr_import_0__.ChangeDetectionStrategy.OnPush, host: {
+      "(document:keydown.escape)": "onEscapeKey()"
+    }, template: `<div
+  id="imagePopupModal"
+  class="image-popup-overlay"
+  [class.is-open]="project() !== null"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-hidden]="project() === null"
+  aria-labelledby="imagePopupTitle"
+  (click)="onOverlayClick($event)"
+>
+  <div class="image-popup-content">
+    <div class="image-popup-header">
+      <h5 id="imagePopupTitle" class="image-popup-title">{{ project()?.title ?? '' }}</h5>
+      <button
+        #closeBtn
+        type="button"
+        class="image-popup-close"
+        aria-label="Sluiten"
+        (click)="close()"
+      >
+        &times;
+      </button>
+    </div>
+    <div class="image-popup-body">
+      @if (project(); as current) {
+        <img
+          id="imagePopupImg"
+          class="image-popup-img"
+          [src]="current.imageSrc"
+          [alt]="current.imageAlt"
+        >
+      }
+    </div>
+  </div>
+</div>
+`, styles: ["/* src/app/components/image-lightbox/image-lightbox.css */\n.image-popup-overlay {\n  position: fixed;\n  inset: 0;\n  z-index: 2000;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 1.5rem;\n  background-color: rgba(1, 4, 9, 0.82);\n  -webkit-backdrop-filter: blur(3px);\n  backdrop-filter: blur(3px);\n  opacity: 0;\n  visibility: hidden;\n  pointer-events: none;\n  transition: opacity 0.2s ease, visibility 0.2s ease;\n}\n.image-popup-overlay.is-open {\n  opacity: 1;\n  visibility: visible;\n  pointer-events: auto;\n}\n.image-popup-content {\n  background-color: #161b22;\n  border: 1px solid #31373d;\n  border-radius: 8px;\n  max-width: min(860px, 92vw);\n  max-height: 90vh;\n  width: fit-content;\n  display: flex;\n  flex-direction: column;\n  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);\n  transform: scale(0.95);\n  transition: transform 0.2s ease;\n  overflow: hidden;\n}\n.image-popup-overlay.is-open .image-popup-content {\n  transform: scale(1);\n}\n.image-popup-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 1px solid #31373d;\n  background-color: #0d1117;\n}\n.image-popup-title {\n  margin: 0;\n  font-size: 1.05rem;\n  color: #e6edf3;\n}\n.image-popup-close {\n  background: transparent;\n  border: 1px solid transparent;\n  border-radius: 4px;\n  color: #8b949e;\n  font-size: 1.5rem;\n  line-height: 1;\n  width: 2rem;\n  height: 2rem;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  transition:\n    color 0.15s ease,\n    border-color 0.15s ease,\n    background-color 0.15s ease;\n}\n.image-popup-close:hover,\n.image-popup-close:focus-visible {\n  color: #ffffff;\n  background-color: #213556;\n  border-color: #8ab4f8;\n  outline: none;\n}\n.image-popup-body {\n  padding: 1rem;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  overflow: auto;\n}\n.image-popup-img {\n  display: block;\n  max-width: 100%;\n  max-height: calc(90vh - 5.5rem);\n  width: auto;\n  height: auto;\n  object-fit: contain;\n  border-radius: 4px;\n  border: 1px solid #31373d;\n}\n"] }]
+  }], () => [], { project: [{ type: __vite_ssr_import_1__.Input, args: [{ isSignal: true, alias: "project", required: false }] }], closed: [{ type: __vite_ssr_import_1__.Output, args: ["closed"] }], closeBtn: [{ type: __vite_ssr_import_1__.ViewChild, args: ["closeBtn", { isSignal: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassDebugInfo(ImageLightbox, { className: "ImageLightbox", filePath: "src/app/components/image-lightbox/image-lightbox.ts", lineNumber: 22 });
+})();
+
+
+//# debugId=bfd52594-aab5-5dc1-9814-d28a895d270c
+//# sourceMappingURL=chunk-HPUNRVN4.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9jaHVuay1IUFVOUlZONC5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciXSxbXSxbIjciXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;;;;ACyBQ;;;;AAGE,8EAAwB;;;ADP5B,IAAO,gBAAP,MAAO,eAAa;EACf,UAAU;AAAA,IAAsB;;;;;;EAChC,SAAS,kCAAW;EAEZ,WAAW;AAAA,IAAyC;;;;;;EAC7D,UAAU;EAElB;AACE,gDAAkB,MAAK;AACrB,YAAM,SAAS,KAAK,QAAO,MAAO;AAElC,UAAI,UAAU,CAAC,KAAK,SAAS;AAC3B,aAAK,SAAQ,GAAI,cAAc,MAAK;MACtC;AACA,WAAK,UAAU;IACjB,CAAC;EACH;EAEU,cAAmB;AAC3B,QAAI,KAAK,QAAO,MAAO,MAAM;AAC3B,WAAK,MAAK;IACZ;EACF;EAEU,eAAe,OAAwB;AAC/C,QAAI,KAAK,QAAO,MAAO,QAAQ,MAAM,WAAW,MAAM,eAAe;AACnE,WAAK,MAAK;IACZ;EACF;EAEU,QAAa;AACrB,SAAK,OAAO,KAAI;EAClB;;qCAhCW,gBAAa;EAAA;+FAAb,gBAAa;AAAA;;;;;;;;AAAb;AAAA;MAAa;;;;ACrB1B;AAQE;AAAA,eAAS;MAAsB;AAE/B,qEAAiC,aACC;AACqB;AAA4B;AAC/E;AAKE;AAAA,eAAS;MAAO;AAEhB;AACF,wDAAS;AAEX;AACE;AAQF,wDAAM,EACF;;;;AA9BN;;AASuD;AAAA;AAYnD;AAAA;;;;;kGDHO,eAAa;UAVzB;uBACW,sBAAoB,YAClB,MAAI,iBACC,8CAAwB,QAAM,MAGzC;MACJ,6BAA6B;OAC9B;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAA;kQAMoE,YAAU;AAAA;;mGAJpE,eAAa;AAAA","names":[],"ignoreList":[],"sources":["src/app/components/image-lightbox/image-lightbox.ts","src/app/components/image-lightbox/image-lightbox.html"],"sourcesContent":["import {\n  ChangeDetectionStrategy,\n  Component,\n  ElementRef,\n  afterRenderEffect,\n  input,\n  output,\n  viewChild,\n} from '@angular/core';\nimport { Project } from '../../models/portfolio.models';\n\n@Component({\n  selector: 'app-image-lightbox',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  templateUrl: './image-lightbox.html',\n  styleUrl: './image-lightbox.css',\n  host: {\n    '(document:keydown.escape)': 'onEscapeKey()',\n  },\n})\nexport class ImageLightbox {\n  readonly project = input<Project | null>(null);\n  readonly closed = output<void>();\n\n  private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');\n  private wasOpen = false;\n\n  constructor() {\n    afterRenderEffect(() => {\n      const isOpen = this.project() !== null;\n      // Move focus to the close button only when transitioning from closed to open.\n      if (isOpen && !this.wasOpen) {\n        this.closeBtn()?.nativeElement.focus();\n      }\n      this.wasOpen = isOpen;\n    });\n  }\n\n  protected onEscapeKey(): void {\n    if (this.project() !== null) {\n      this.close();\n    }\n  }\n\n  protected onOverlayClick(event: MouseEvent): void {\n    if (this.project() !== null && event.target === event.currentTarget) {\n      this.close();\n    }\n  }\n\n  protected close(): void {\n    this.closed.emit();\n  }\n}\n","<div\n  id=\"imagePopupModal\"\n  class=\"image-popup-overlay\"\n  [class.is-open]=\"project() !== null\"\n  role=\"dialog\"\n  aria-modal=\"true\"\n  [attr.aria-hidden]=\"project() === null\"\n  aria-labelledby=\"imagePopupTitle\"\n  (click)=\"onOverlayClick($event)\"\n>\n  <div class=\"image-popup-content\">\n    <div class=\"image-popup-header\">\n      <h5 id=\"imagePopupTitle\" class=\"image-popup-title\">{{ project()?.title ?? '' }}</h5>\n      <button\n        #closeBtn\n        type=\"button\"\n        class=\"image-popup-close\"\n        aria-label=\"Sluiten\"\n        (click)=\"close()\"\n      >\n        &times;\n      </button>\n    </div>\n    <div class=\"image-popup-body\">\n      @if (project(); as current) {\n        <img\n          id=\"imagePopupImg\"\n          class=\"image-popup-img\"\n          [src]=\"current.imageSrc\"\n          [alt]=\"current.imageAlt\"\n        >\n      }\n    </div>\n  </div>\n</div>\n"],"file":"/chunk-HPUNRVN4.js"}

@@ -1,0 +1,75 @@
+__vite_ssr_exportName__("Hero", () => { try { return Hero } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CVZWK6P3.js", {"importedNames":["HERO_DATA"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// src/app/components/hero/hero.ts
+
+
+var _forTrack0 = ($index, $item) => $item.title;
+function Hero_For_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "div", 4)(1, "p");
+    __vite_ssr_import_2__.\u0275\u0275text(2);
+    __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    __vite_ssr_import_2__.\u0275\u0275domElementStart(3, "p");
+    __vite_ssr_import_2__.\u0275\u0275text(4);
+    __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+  };
+  if (rf & 2) {
+    const period_r1 = ctx.$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(period_r1.title);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(period_r1.period);
+  }
+}
+var Hero = class _Hero {
+  hero = __vite_ssr_import_0__.HERO_DATA;
+  static \u0275fac = function Hero_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Hero)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _Hero, selectors: [["app-hero"]], decls: 10, vars: 3, consts: [[1, "hero"], ["id", "aboutme"], [1, "h2"], [1, "intern-periods"], [1, "intern-period-box"]], template: function Hero_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "section", 0)(1, "h1", 1);
+      __vite_ssr_import_2__.\u0275\u0275text(2);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(3, "p");
+      __vite_ssr_import_2__.\u0275\u0275text(4);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(5, "h2", 2);
+      __vite_ssr_import_2__.\u0275\u0275text(6);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(7, "div", 3);
+      __vite_ssr_import_2__.\u0275\u0275repeaterCreate(8, Hero_For_9_Template, 5, 2, "div", 4, _forTrack0);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx.hero.title);
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx.hero.intro);
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx.hero.periodsHeading);
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275repeater(ctx.hero.periods);
+    }
+  }, styles: ["\n.intern-periods[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 1.25rem;\n}\n.intern-periods[_ngcontent-%COMP%]   .intern-period-box[_ngcontent-%COMP%] {\n  margin: 0;\n  padding: 8px 16px;\n  border: 1px solid #31373d;\n  border-radius: 4px;\n  background-color: #161b22;\n}\n.intern-periods[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  margin: 2px 0;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(Hero, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-hero", changeDetection: __vite_ssr_import_1__.ChangeDetectionStrategy.OnPush, template: '<section class="hero">\n  <h1 id="aboutme">{{ hero.title }}</h1>\n  <p>{{ hero.intro }}</p>\n\n  <h2 class="h2">{{ hero.periodsHeading }}</h2>\n  <div class="intern-periods">\n    @for (period of hero.periods; track period.title) {\n      <div class="intern-period-box">\n        <p>{{ period.title }}</p>\n        <p>{{ period.period }}</p>\n      </div>\n    }\n  </div>\n</section>\n', styles: ["/* src/app/components/hero/hero.css */\n.intern-periods {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 1.25rem;\n}\n.intern-periods .intern-period-box {\n  margin: 0;\n  padding: 8px 16px;\n  border: 1px solid #31373d;\n  border-radius: 4px;\n  background-color: #161b22;\n}\n.intern-periods p {\n  margin: 2px 0;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(Hero, { className: "Hero", filePath: "src/app/components/hero/hero.ts", lineNumber: 10 });
+})();
+
+
+//# debugId=b72208b8-9a92-5a60-bc36-496b58c36669
+//# sourceMappingURL=chunk-BJBPNT33.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9jaHVuay1CSkJQTlQzMy5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4Il0sW10sWyI3IiwiOCJdLHt9LCIvY2h1bmstQ1ZaV0s2UDMuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;;;;;;ACOM,mEAA+B;AAC1B;AAAkB;AACrB;AAAG;AAAmB,sDAAI;;;;AADvB;AAAA;AACA;AAAA;;;ADAL,IAAO,OAAP,MAAO,MAAI;EACI,OAAO;;qCADf,OAAI;EAAA;+FAAJ,OAAI;AAAA;ACTjB,yEAAsB;AACH;AAAgB;AACjC;AAAG;AAAgB;AAEnB;AAAe;AAAyB;AACxC;AACE;AAMF,wDAAM;;;AAXW;AAAA;AACd;AAAA;AAEY;AAAA;AAEb;AAAA;;;;;kGDGS,MAAI;UANhB;uBACW,YAAU,iBAGH,8CAAwB,QAAM;;;;mGAEpC,MAAI;AAAA","names":[],"ignoreList":[],"sources":["src/app/components/hero/hero.ts","src/app/components/hero/hero.html"],"sourcesContent":["import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { HERO_DATA } from '../../data/portfolio.data';\n\n@Component({\n  selector: 'app-hero',\n  templateUrl: './hero.html',\n  styleUrl: './hero.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class Hero {\n  protected readonly hero = HERO_DATA;\n}\n","<section class=\"hero\">\n  <h1 id=\"aboutme\">{{ hero.title }}</h1>\n  <p>{{ hero.intro }}</p>\n\n  <h2 class=\"h2\">{{ hero.periodsHeading }}</h2>\n  <div class=\"intern-periods\">\n    @for (period of hero.periods; track period.title) {\n      <div class=\"intern-period-box\">\n        <p>{{ period.title }}</p>\n        <p>{{ period.period }}</p>\n      </div>\n    }\n  </div>\n</section>\n"],"file":"/chunk-BJBPNT33.js"}

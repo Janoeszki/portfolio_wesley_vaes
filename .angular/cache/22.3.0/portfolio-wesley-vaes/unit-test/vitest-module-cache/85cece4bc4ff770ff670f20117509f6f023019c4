@@ -1,0 +1,45 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-BJBPNT33.js", {"importedNames":["Hero"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-CVZWK6P3.js", {"importedNames":["HERO_DATA"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// src/app/components/hero/hero.spec.ts
+
+describe("Hero", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_3__.TestBed.configureTestingModule({ imports: [__vite_ssr_import_0__.Hero] }).compileComponents();
+	});
+	it("should create the component", () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.Hero));
+		expect(fixture.componentInstance).toBeTruthy();
+	});
+	it("should render the main h1#aboutme heading and intro paragraph", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.Hero));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const heading = el.querySelector("h1#aboutme");
+		expect(heading?.textContent?.trim()).toBe(__vite_ssr_import_1__.HERO_DATA.title);
+		const intro = el.querySelector("section.hero > p");
+		expect(intro?.textContent?.trim()).toBe(__vite_ssr_import_1__.HERO_DATA.intro);
+	});
+	it("should render the periods heading and 2 intern-period-box items", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.Hero));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const subheading = el.querySelector("h2.h2");
+		expect(subheading?.textContent?.trim()).toBe(__vite_ssr_import_1__.HERO_DATA.periodsHeading);
+		const boxes = el.querySelectorAll(".intern-periods .intern-period-box");
+		expect(boxes.length).toBe(2);
+		expect(boxes[0].textContent).toContain(__vite_ssr_import_1__.HERO_DATA.periods[0].title);
+		expect(boxes[0].textContent).toContain(__vite_ssr_import_1__.HERO_DATA.periods[0].period);
+		expect(boxes[1].textContent).toContain(__vite_ssr_import_1__.HERO_DATA.periods[1].title);
+		expect(boxes[1].textContent).toContain(__vite_ssr_import_1__.HERO_DATA.periods[1].period);
+	});
+});
+//# debugId=ac81e619-acb7-548f-a74d-641cd121e0e3
+//# sourceMappingURL=spec-app-components-hero-hero.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9zcmMvYXBwL2NvbXBvbmVudHMvaGVyby9oZXJvLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLUJKQlBOVDMzLmpzIiwiL2NodW5rLUNWWldLNlAzLmpzIiwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;AAIA,SAAS,cAAc;CACrB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB,EACnC,SAAS,CAAC,0BAAI,EAChB,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,qCAAqC;EACtC,MAAM,UAAU,8BAAQ,mBAAgB,2BAAI;EAC5C,OAAO,QAAQ,iBAAiB,EAAE,WAAW;CAC/C,CAAC;CAED,GAAG,iEAAiE,YAAY;EAC9E,MAAM,UAAU,8BAAQ,mBAAgB,2BAAI;EAC5C,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EAEnB,MAAM,UAAU,GAAG,cAAc,YAAY;EAC7C,OAAO,SAAS,aAAa,KAAK,CAAC,EAAE,KAAK,gCAAU,KAAK;EAEzD,MAAM,QAAQ,GAAG,cAAc,kBAAkB;EACjD,OAAO,OAAO,aAAa,KAAK,CAAC,EAAE,KAAK,gCAAU,KAAK;CACzD,CAAC;CAED,GAAG,mEAAmE,YAAY;EAChF,MAAM,UAAU,8BAAQ,mBAAgB,2BAAI;EAC5C,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EAEnB,MAAM,aAAa,GAAG,cAAc,OAAO;EAC3C,OAAO,YAAY,aAAa,KAAK,CAAC,EAAE,KAAK,gCAAU,cAAc;EAErE,MAAM,QAAQ,GAAG,iBAAiB,oCAAoC;EACtE,OAAO,MAAM,MAAM,EAAE,KAAK,CAAC;EAC3B,OAAO,MAAM,EAAC,CAAE,WAAW,EAAE,UAAU,gCAAU,QAAQ,EAAC,CAAE,KAAK;EACjE,OAAO,MAAM,EAAC,CAAE,WAAW,EAAE,UAAU,gCAAU,QAAQ,EAAC,CAAE,MAAM;EAClE,OAAO,MAAM,EAAC,CAAE,WAAW,EAAE,UAAU,gCAAU,QAAQ,EAAC,CAAE,KAAK;EACjE,OAAO,MAAM,EAAC,CAAE,WAAW,EAAE,UAAU,gCAAU,QAAQ,EAAC,CAAE,MAAM;CACpE,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["hero.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { HERO_DATA } from '../../data/portfolio.data';\nimport { Hero } from './hero';\n\ndescribe('Hero', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [Hero],\n    }).compileComponents();\n  });\n\n  it('should create the component', () => {\n    const fixture = TestBed.createComponent(Hero);\n    expect(fixture.componentInstance).toBeTruthy();\n  });\n\n  it('should render the main h1#aboutme heading and intro paragraph', async () => {\n    const fixture = TestBed.createComponent(Hero);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n\n    const heading = el.querySelector('h1#aboutme');\n    expect(heading?.textContent?.trim()).toBe(HERO_DATA.title);\n\n    const intro = el.querySelector('section.hero > p');\n    expect(intro?.textContent?.trim()).toBe(HERO_DATA.intro);\n  });\n\n  it('should render the periods heading and 2 intern-period-box items', async () => {\n    const fixture = TestBed.createComponent(Hero);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n\n    const subheading = el.querySelector('h2.h2');\n    expect(subheading?.textContent?.trim()).toBe(HERO_DATA.periodsHeading);\n\n    const boxes = el.querySelectorAll('.intern-periods .intern-period-box');\n    expect(boxes.length).toBe(2);\n    expect(boxes[0].textContent).toContain(HERO_DATA.periods[0].title);\n    expect(boxes[0].textContent).toContain(HERO_DATA.periods[0].period);\n    expect(boxes[1].textContent).toContain(HERO_DATA.periods[1].title);\n    expect(boxes[1].textContent).toContain(HERO_DATA.periods[1].period);\n  });\n});\n"],"file":"/src/app/components/hero/hero.spec.ts"}

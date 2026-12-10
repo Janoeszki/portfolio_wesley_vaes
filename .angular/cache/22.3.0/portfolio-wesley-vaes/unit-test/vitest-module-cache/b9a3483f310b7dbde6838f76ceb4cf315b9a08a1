@@ -1,0 +1,617 @@
+__vite_ssr_exportName__("ProjectsCarousel", () => { try { return ProjectsCarousel } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-HPUNRVN4.js", {"importedNames":["ImageLightbox"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-J52ZM73T.js", {"importedNames":["PROJECTS"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","afterRenderEffect","computed","signal","viewChildren"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// src/app/components/projects-carousel/projects-carousel.ts
+
+
+var _c0 = ["carouselItem"];
+var _forTrack0 = ($index, $item) => $item.title;
+function ProjectsCarousel_For_8_For_10_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "p", 20);
+    __vite_ssr_import_3__.\u0275\u0275text(1);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const desc_r4 = ctx.$implicit;
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(desc_r4);
+  }
+}
+function ProjectsCarousel_For_8_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r1 = __vite_ssr_import_3__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "div", 14, 0)(2, "div", 15);
+    __vite_ssr_import_3__.\u0275\u0275listener("click", function ProjectsCarousel_For_8_Template_div_click_2_listener($event) {
+      const project_r2 = __vite_ssr_import_3__.\u0275\u0275restoreView(_r1).$implicit;
+      const ctx_r2 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r2.onCardClick($event, project_r2));
+    })("keydown", function ProjectsCarousel_For_8_Template_div_keydown_2_listener($event) {
+      const project_r2 = __vite_ssr_import_3__.\u0275\u0275restoreView(_r1).$implicit;
+      const ctx_r2 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+      return __vite_ssr_import_3__.\u0275\u0275resetView(ctx_r2.onCardKeydown($event, project_r2));
+    });
+    __vite_ssr_import_3__.\u0275\u0275elementStart(3, "div", 16)(4, "div", 17)(5, "span", 18);
+    __vite_ssr_import_3__.\u0275\u0275text(6);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+    __vite_ssr_import_3__.\u0275\u0275elementStart(7, "h5", 19);
+    __vite_ssr_import_3__.\u0275\u0275text(8);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    __vite_ssr_import_3__.\u0275\u0275repeaterCreate(9, ProjectsCarousel_For_8_For_10_Template, 2, 1, "p", 20, __vite_ssr_import_3__.\u0275\u0275repeaterTrackByIdentity);
+    __vite_ssr_import_3__.\u0275\u0275element(11, "img", 21);
+    __vite_ssr_import_3__.\u0275\u0275elementStart(12, "a", 22);
+    __vite_ssr_import_3__.\u0275\u0275text(13);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd()()()();
+  };
+  if (rf & 2) {
+    const project_r2 = ctx.$implicit;
+    const \u0275$index_14_r5 = ctx.$index;
+    const ctx_r2 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+    __vite_ssr_import_3__.\u0275\u0275classProp("active", \u0275$index_14_r5 === ctx_r2.currentIndex());
+    __vite_ssr_import_3__.\u0275\u0275advance(6);
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(project_r2.badge);
+    __vite_ssr_import_3__.\u0275\u0275advance(2);
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(project_r2.title);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275repeater(project_r2.descriptions);
+    __vite_ssr_import_3__.\u0275\u0275advance(2);
+    __vite_ssr_import_3__.\u0275\u0275property("src", project_r2.imageSrc)("alt", project_r2.imageAlt);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275property("href", project_r2.linkUrl, __vite_ssr_import_3__.\u0275\u0275sanitizeUrl);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate1(" ", project_r2.linkLabel, " ");
+  }
+}
+var ProjectsCarousel = class _ProjectsCarousel {
+  projects = __vite_ssr_import_1__.PROJECTS;
+  currentIndex = (0,__vite_ssr_import_2__.signal)(
+    0,
+    ...ngDevMode ? [{ debugName: "currentIndex" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  visibleCount = (0,__vite_ssr_import_2__.signal)(
+    this.computeVisibleCount(),
+    ...ngDevMode ? [{ debugName: "visibleCount" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  maxIndex = (0,__vite_ssr_import_2__.computed)(
+    () => Math.max(0, this.projects.length - this.visibleCount()),
+    ...ngDevMode ? [{ debugName: "maxIndex" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  canGoPrev = (0,__vite_ssr_import_2__.computed)(
+    () => this.currentIndex() > 0,
+    ...ngDevMode ? [{ debugName: "canGoPrev" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  canGoNext = (0,__vite_ssr_import_2__.computed)(
+    () => this.currentIndex() < this.maxIndex(),
+    ...ngDevMode ? [{ debugName: "canGoNext" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  translateX = (0,__vite_ssr_import_2__.signal)(
+    0,
+    ...ngDevMode ? [{ debugName: "translateX" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  selectedProject = (0,__vite_ssr_import_2__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "selectedProject" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  carouselItems = (0,__vite_ssr_import_2__.viewChildren)(
+    "carouselItem",
+    ...ngDevMode ? [{ debugName: "carouselItems" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  lastTriggerCard = null;
+  constructor() {
+    (0,__vite_ssr_import_2__.afterRenderEffect)(() => {
+      this.currentIndex();
+      this.visibleCount();
+      this.carouselItems();
+      this.updateTranslateX();
+    });
+  }
+  prev() {
+    this.currentIndex.update((idx) => Math.max(0, idx - 1));
+  }
+  next() {
+    const max = this.maxIndex();
+    this.currentIndex.update((idx) => Math.min(max, idx + 1));
+  }
+  onResize() {
+    this.visibleCount.set(this.computeVisibleCount());
+    const max = this.maxIndex();
+    if (this.currentIndex() > max) {
+      this.currentIndex.set(max);
+    };
+    this.updateTranslateX();
+  }
+  onCardClick(event, project) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest("a, button")) {
+      return;
+    };
+    this.lastTriggerCard = event.currentTarget;
+    this.selectedProject.set(project);
+  }
+  onCardKeydown(event, project) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest("a, button")) {
+      return;
+    };
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      this.lastTriggerCard = event.currentTarget;
+      this.selectedProject.set(project);
+    }
+  }
+  onLightboxClosed() {
+    this.selectedProject.set(null);
+    this.lastTriggerCard?.focus();
+    this.lastTriggerCard = null;
+  }
+  computeVisibleCount() {
+    const width = typeof window !== "undefined" ? window.innerWidth : 1024;
+    if (width <= 600) {
+      return 1;
+    };
+    if (width <= 900) {
+      return 2;
+    };
+    return 3;
+  }
+  updateTranslateX() {
+    const items = this.carouselItems();
+    const idx = this.currentIndex();
+    if (items.length === 0 || idx < 0 || idx >= items.length) {
+      this.translateX.set(0);
+      return;
+    };
+    const offset = items[idx].nativeElement.offsetLeft - items[0].nativeElement.offsetLeft;
+    this.translateX.set(Number.isFinite(offset) && offset > 0 ? offset : 0);
+  }
+  static \u0275fac = function ProjectsCarousel_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProjectsCarousel)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _ProjectsCarousel, selectors: [["app-projects-carousel"]], viewQuery: function ProjectsCarousel_Query(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275viewQuerySignal(ctx.carouselItems, _c0, 5);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275queryAdvance();
+    }
+  }, hostBindings: function ProjectsCarousel_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275listener("resize", function ProjectsCarousel_resize_HostBindingHandler() {
+        return ctx.onResize();
+      }, __vite_ssr_import_3__.\u0275\u0275resolveWindow);
+    }
+  }, decls: 19, vars: 5, consts: [["carouselItem", ""], [1, "projects"], [1, "line"], ["id", "projects", 1, "h1"], ["id", "carouselMultiple", 1, "carousel", "slide"], [1, "carousel-viewport"], [1, "carousel-inner"], [1, "carousel-item", 3, "active"], [1, "carousel-controls"], ["type", "button", 1, "btn-icon", "btn-sm", 2, "--bs-carousel-control-icon-width", "1rem", 3, "click", "disabled"], ["aria-hidden", "true", 1, "carousel-icon-prev"], [1, "visually-hidden"], ["aria-hidden", "true", 1, "carousel-icon-next"], [3, "closed", "project"], [1, "carousel-item"], ["role", "button", "tabindex", "0", 1, "card", 3, "click", "keydown"], [1, "card-body"], [1, "card-badges"], [1, "badge-e"], [1, "card-title"], [1, "card-text"], [1, "card-image", 3, "src", "alt"], ["target", "_blank", "rel", "noopener noreferrer", 1, "btn", "btn-primary", 3, "href"]], template: function ProjectsCarousel_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275elementStart(0, "section", 1);
+      __vite_ssr_import_3__.\u0275\u0275element(1, "div", 2);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(2, "h2", 3);
+      __vite_ssr_import_3__.\u0275\u0275text(3, "Projecten & Opdrachten");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(4, "div", 4)(5, "div", 5)(6, "div", 6);
+      __vite_ssr_import_3__.\u0275\u0275repeaterCreate(7, ProjectsCarousel_For_8_Template, 14, 8, "div", 7, _forTrack0);
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(9, "div", 8)(10, "button", 9);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function ProjectsCarousel_Template_button_click_10_listener() {
+        return ctx.prev();
+      });
+      __vite_ssr_import_3__.\u0275\u0275element(11, "span", 10);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(12, "span", 11);
+      __vite_ssr_import_3__.\u0275\u0275text(13, "Previous");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(14, "button", 9);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function ProjectsCarousel_Template_button_click_14_listener() {
+        return ctx.next();
+      });
+      __vite_ssr_import_3__.\u0275\u0275element(15, "span", 12);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(16, "span", 11);
+      __vite_ssr_import_3__.\u0275\u0275text(17, "Next");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()()()()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(18, "app-image-lightbox", 13);
+      __vite_ssr_import_3__.\u0275\u0275listener("closed", function ProjectsCarousel_Template_app_image_lightbox_closed_18_listener() {
+        return ctx.onLightboxClosed();
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(6);
+      __vite_ssr_import_3__.\u0275\u0275styleProp("transform", "translateX(-" + ctx.translateX() + "px)");
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275repeater(ctx.projects);
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275property("disabled", !ctx.canGoPrev());
+      __vite_ssr_import_3__.\u0275\u0275advance(4);
+      __vite_ssr_import_3__.\u0275\u0275property("disabled", !ctx.canGoNext());
+      __vite_ssr_import_3__.\u0275\u0275advance(4);
+      __vite_ssr_import_3__.\u0275\u0275property("project", ctx.selectedProject());
+    }
+  }, dependencies: [__vite_ssr_import_0__.ImageLightbox], styles: [`
+#carouselMultiple[_ngcontent-%COMP%] {
+  --%NS%bs-carousel-items: 3;
+  --%NS%bs-carousel-items-gap: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+.carousel-viewport[_ngcontent-%COMP%] {
+  overflow: hidden;
+  width: 100%;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .carousel-inner[_ngcontent-%COMP%] {
+  position: relative;
+  display: flex;
+  gap: var(--%NS%bs-carousel-items-gap, 1rem);
+  transition: transform 0.45s ease-in-out;
+  overflow: visible;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .carousel-item[_ngcontent-%COMP%] {
+  display: flex;
+  float: none;
+  margin-right: 0;
+  flex: 0 0 calc((100% - (var(--%NS%bs-carousel-items, 3) - 1) * var(--%NS%bs-carousel-items-gap, 1rem)) / var(--%NS%bs-carousel-items, 3));
+  transition: none;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%] {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:hover, 
+#carouselMultiple[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:focus-visible {
+  background-color: #1c2433;
+  border-color: #8ab4f8;
+  box-shadow: inset 0 0 0 1px #8ab4f8;
+  outline: none;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .card-body[_ngcontent-%COMP%] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-badges[_ngcontent-%COMP%] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.card-badges[_ngcontent-%COMP%]   .badge-u[_ngcontent-%COMP%], 
+.card-badges[_ngcontent-%COMP%]   .badge-e[_ngcontent-%COMP%] {
+  margin-right: 0;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .card-image[_ngcontent-%COMP%] {
+  display: none;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .card-title[_ngcontent-%COMP%] {
+  color: #ffffff;
+  transition: color 0.15s ease;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:hover   .card-title[_ngcontent-%COMP%], 
+#carouselMultiple[_ngcontent-%COMP%]   .card[_ngcontent-%COMP%]:focus-visible   .card-title[_ngcontent-%COMP%] {
+  color: #8ab4f8;
+  text-decoration: underline;
+}
+#carouselMultiple[_ngcontent-%COMP%]   .btn-primary[_ngcontent-%COMP%] {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.carousel-controls[_ngcontent-%COMP%] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.btn-icon[_ngcontent-%COMP%] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background-color: #162238;
+  color: #8ab4f8;
+  border: 1px solid #385a8c;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+.btn-icon[_ngcontent-%COMP%]:hover:not(:disabled) {
+  background-color: #213556;
+  border-color: #8ab4f8;
+  color: #ffffff;
+}
+.btn-icon[_ngcontent-%COMP%]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.carousel-icon-prev[_ngcontent-%COMP%], 
+.carousel-icon-next[_ngcontent-%COMP%] {
+  width: var(--%NS%bs-carousel-control-icon-width, 1rem);
+  height: var(--%NS%bs-carousel-control-icon-width, 1rem);
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.carousel-icon-prev[_ngcontent-%COMP%] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238ab4f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3L5 8l5 5'/%3E%3C/svg%3E");
+}
+.carousel-icon-next[_ngcontent-%COMP%] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238ab4f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E");
+}
+.btn-icon[_ngcontent-%COMP%]:hover:not(:disabled)   .carousel-icon-prev[_ngcontent-%COMP%] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3L5 8l5 5'/%3E%3C/svg%3E");
+}
+.btn-icon[_ngcontent-%COMP%]:hover:not(:disabled)   .carousel-icon-next[_ngcontent-%COMP%] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E");
+}
+@media (max-width: 900px) {
+  #carouselMultiple[_ngcontent-%COMP%] {
+    --%NS%bs-carousel-items: 2 !important;
+  }
+}
+@media (max-width: 600px) {
+  #carouselMultiple[_ngcontent-%COMP%] {
+    --%NS%bs-carousel-items: 1 !important;
+  }
+}`] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(ProjectsCarousel, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{ selector: "app-projects-carousel", standalone: true, changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.OnPush, imports: [__vite_ssr_import_0__.ImageLightbox], host: {
+      "(window:resize)": "onResize()"
+    }, template: `<section class="projects">
+  <div class="line"></div>
+
+  <h2 id="projects" class="h1">Projecten &amp; Opdrachten</h2>
+
+  <div id="carouselMultiple" class="carousel slide">
+    <div class="carousel-viewport">
+      <div class="carousel-inner" [style.transform]="'translateX(-' + translateX() + 'px)'">
+        @for (project of projects; track project.title; let i = $index) {
+          <div #carouselItem class="carousel-item" [class.active]="i === currentIndex()">
+            <div
+              class="card"
+              role="button"
+              tabindex="0"
+              (click)="onCardClick($event, project)"
+              (keydown)="onCardKeydown($event, project)"
+            >
+              <div class="card-body">
+                <div class="card-badges">
+                  <span class="badge-e">{{ project.badge }}</span>
+                </div>
+                <h5 class="card-title">{{ project.title }}</h5>
+                @for (desc of project.descriptions; track desc) {
+                  <p class="card-text">{{ desc }}</p>
+                }
+                <img class="card-image" [src]="project.imageSrc" [alt]="project.imageAlt">
+                <a
+                  [href]="project.linkUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  {{ project.linkLabel }}
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="carousel-controls">
+      <button
+        class="btn-icon btn-sm"
+        type="button"
+        [disabled]="!canGoPrev()"
+        (click)="prev()"
+        style="--bs-carousel-control-icon-width: 1rem;"
+      >
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="btn-icon btn-sm"
+        type="button"
+        [disabled]="!canGoNext()"
+        (click)="next()"
+        style="--bs-carousel-control-icon-width: 1rem;"
+      >
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<app-image-lightbox [project]="selectedProject()" (closed)="onLightboxClosed()" />
+`, styles: [`/* src/app/components/projects-carousel/projects-carousel.css */
+#carouselMultiple {
+  --bs-carousel-items: 3;
+  --bs-carousel-items-gap: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+#carouselMultiple .carousel-inner {
+  position: relative;
+  display: flex;
+  gap: var(--bs-carousel-items-gap, 1rem);
+  transition: transform 0.45s ease-in-out;
+  overflow: visible;
+}
+#carouselMultiple .carousel-item {
+  display: flex;
+  float: none;
+  margin-right: 0;
+  flex: 0 0 calc((100% - (var(--bs-carousel-items, 3) - 1) * var(--bs-carousel-items-gap, 1rem)) / var(--bs-carousel-items, 3));
+  transition: none;
+}
+#carouselMultiple .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+#carouselMultiple .card:hover,
+#carouselMultiple .card:focus-visible {
+  background-color: #1c2433;
+  border-color: #8ab4f8;
+  box-shadow: inset 0 0 0 1px #8ab4f8;
+  outline: none;
+}
+#carouselMultiple .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.card-badges .badge-u,
+.card-badges .badge-e {
+  margin-right: 0;
+}
+#carouselMultiple .card-image {
+  display: none;
+}
+#carouselMultiple .card-title {
+  color: #ffffff;
+  transition: color 0.15s ease;
+}
+#carouselMultiple .card:hover .card-title,
+#carouselMultiple .card:focus-visible .card-title {
+  color: #8ab4f8;
+  text-decoration: underline;
+}
+#carouselMultiple .btn-primary {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background-color: #162238;
+  color: #8ab4f8;
+  border: 1px solid #385a8c;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+.btn-icon:hover:not(:disabled) {
+  background-color: #213556;
+  border-color: #8ab4f8;
+  color: #ffffff;
+}
+.btn-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.carousel-icon-prev,
+.carousel-icon-next {
+  width: var(--bs-carousel-control-icon-width, 1rem);
+  height: var(--bs-carousel-control-icon-width, 1rem);
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.carousel-icon-prev {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238ab4f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3L5 8l5 5'/%3E%3C/svg%3E");
+}
+.carousel-icon-next {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238ab4f8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E");
+}
+.btn-icon:hover:not(:disabled) .carousel-icon-prev {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3L5 8l5 5'/%3E%3C/svg%3E");
+}
+.btn-icon:hover:not(:disabled) .carousel-icon-next {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E");
+}
+@media (max-width: 900px) {
+  #carouselMultiple {
+    --bs-carousel-items: 2 !important;
+  }
+}
+@media (max-width: 600px) {
+  #carouselMultiple {
+    --bs-carousel-items: 1 !important;
+  }
+}
+`] }]
+  }], () => [], { carouselItems: [{ type: __vite_ssr_import_3__.ViewChildren, args: ["carouselItem", { isSignal: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(ProjectsCarousel, { className: "ProjectsCarousel", filePath: "src/app/components/projects-carousel/projects-carousel.ts", lineNumber: 25 });
+})();
+
+
+//# debugId=754fea40-447a-5c6a-a29d-10b3f83c02f5
+//# sourceMappingURL=chunk-TFXMGYBM.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9jaHVuay1URlhNR1lCTS5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9jaHVuay1IUFVOUlZONC5qcyIsIi9jaHVuay1KNTJaTTczVC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["src/app/components/projects-carousel/projects-carousel.ts","src/app/components/projects-carousel/projects-carousel.html"],"sourcesContent":["import {\n  ChangeDetectionStrategy,\n  Component,\n  ElementRef,\n  afterRenderEffect,\n  computed,\n  signal,\n  viewChildren,\n} from '@angular/core';\nimport { PROJECTS } from '../../data/portfolio.data';\nimport { Project } from '../../models/portfolio.models';\nimport { ImageLightbox } from '../image-lightbox/image-lightbox';\n\n@Component({\n  selector: 'app-projects-carousel',\n  standalone: true,\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  imports: [ImageLightbox],\n  templateUrl: './projects-carousel.html',\n  styleUrl: './projects-carousel.css',\n  host: {\n    '(window:resize)': 'onResize()',\n  },\n})\nexport class ProjectsCarousel {\n  protected readonly projects: Project[] = PROJECTS;\n\n  protected readonly currentIndex = signal(0);\n  protected readonly visibleCount = signal(this.computeVisibleCount());\n  protected readonly maxIndex = computed(() =>\n    Math.max(0, this.projects.length - this.visibleCount()),\n  );\n  protected readonly canGoPrev = computed(() => this.currentIndex() > 0);\n  protected readonly canGoNext = computed(() => this.currentIndex() < this.maxIndex());\n  protected readonly translateX = signal(0);\n  protected readonly selectedProject = signal<Project | null>(null);\n\n  private readonly carouselItems = viewChildren<ElementRef<HTMLElement>>('carouselItem');\n  private lastTriggerCard: HTMLElement | null = null;\n\n  constructor() {\n    afterRenderEffect(() => {\n      // Track active index, visible count, and rendered items to keep pixel offset aligned.\n      this.currentIndex();\n      this.visibleCount();\n      this.carouselItems();\n      this.updateTranslateX();\n    });\n  }\n\n  protected prev(): void {\n    this.currentIndex.update((idx) => Math.max(0, idx - 1));\n  }\n\n  protected next(): void {\n    const max = this.maxIndex();\n    this.currentIndex.update((idx) => Math.min(max, idx + 1));\n  }\n\n  protected onResize(): void {\n    this.visibleCount.set(this.computeVisibleCount());\n    const max = this.maxIndex();\n    if (this.currentIndex() > max) {\n      this.currentIndex.set(max);\n    }\n    this.updateTranslateX();\n  }\n\n  protected onCardClick(event: MouseEvent, project: Project): void {\n    const target = event.target instanceof Element ? event.target : null;\n    if (target?.closest('a, button')) {\n      return;\n    }\n    this.lastTriggerCard = event.currentTarget as HTMLElement | null;\n    this.selectedProject.set(project);\n  }\n\n  protected onCardKeydown(event: KeyboardEvent, project: Project): void {\n    const target = event.target instanceof Element ? event.target : null;\n    if (target?.closest('a, button')) {\n      return;\n    }\n    if (event.key === 'Enter' || event.key === ' ') {\n      event.preventDefault();\n      this.lastTriggerCard = event.currentTarget as HTMLElement | null;\n      this.selectedProject.set(project);\n    }\n  }\n\n  protected onLightboxClosed(): void {\n    this.selectedProject.set(null);\n    this.lastTriggerCard?.focus();\n    this.lastTriggerCard = null;\n  }\n\n  private computeVisibleCount(): number {\n    const width = typeof window !== 'undefined' ? window.innerWidth : 1024;\n    if (width <= 600) {\n      return 1;\n    }\n    if (width <= 900) {\n      return 2;\n    }\n    return 3;\n  }\n\n  private updateTranslateX(): void {\n    const items = this.carouselItems();\n    const idx = this.currentIndex();\n    if (items.length === 0 || idx < 0 || idx >= items.length) {\n      this.translateX.set(0);\n      return;\n    }\n    const offset = items[idx].nativeElement.offsetLeft - items[0].nativeElement.offsetLeft;\n    this.translateX.set(Number.isFinite(offset) && offset > 0 ? offset : 0);\n  }\n}\n","<section class=\"projects\">\n  <div class=\"line\"></div>\n\n  <h2 id=\"projects\" class=\"h1\">Projecten &amp; Opdrachten</h2>\n\n  <div id=\"carouselMultiple\" class=\"carousel slide\">\n    <div class=\"carousel-viewport\">\n      <div class=\"carousel-inner\" [style.transform]=\"'translateX(-' + translateX() + 'px)'\">\n        @for (project of projects; track project.title; let i = $index) {\n          <div #carouselItem class=\"carousel-item\" [class.active]=\"i === currentIndex()\">\n            <div\n              class=\"card\"\n              role=\"button\"\n              tabindex=\"0\"\n              (click)=\"onCardClick($event, project)\"\n              (keydown)=\"onCardKeydown($event, project)\"\n            >\n              <div class=\"card-body\">\n                <div class=\"card-badges\">\n                  <span class=\"badge-e\">{{ project.badge }}</span>\n                </div>\n                <h5 class=\"card-title\">{{ project.title }}</h5>\n                @for (desc of project.descriptions; track desc) {\n                  <p class=\"card-text\">{{ desc }}</p>\n                }\n                <img class=\"card-image\" [src]=\"project.imageSrc\" [alt]=\"project.imageAlt\">\n                <a\n                  [href]=\"project.linkUrl\"\n                  target=\"_blank\"\n                  rel=\"noopener noreferrer\"\n                  class=\"btn btn-primary\"\n                >\n                  {{ project.linkLabel }}\n                </a>\n              </div>\n            </div>\n          </div>\n        }\n      </div>\n    </div>\n\n    <div class=\"carousel-controls\">\n      <button\n        class=\"btn-icon btn-sm\"\n        type=\"button\"\n        [disabled]=\"!canGoPrev()\"\n        (click)=\"prev()\"\n        style=\"--bs-carousel-control-icon-width: 1rem;\"\n      >\n        <span class=\"carousel-icon-prev\" aria-hidden=\"true\"></span>\n        <span class=\"visually-hidden\">Previous</span>\n      </button>\n      <button\n        class=\"btn-icon btn-sm\"\n        type=\"button\"\n        [disabled]=\"!canGoNext()\"\n        (click)=\"next()\"\n        style=\"--bs-carousel-control-icon-width: 1rem;\"\n      >\n        <span class=\"carousel-icon-next\" aria-hidden=\"true\"></span>\n        <span class=\"visually-hidden\">Next</span>\n      </button>\n    </div>\n  </div>\n</section>\n\n<app-image-lightbox [project]=\"selectedProject()\" (closed)=\"onLightboxClosed()\" />\n"],"file":"/chunk-TFXMGYBM.js"}

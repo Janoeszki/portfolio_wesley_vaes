@@ -1,0 +1,97 @@
+__vite_ssr_exportName__("Footer", () => { try { return Footer } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-J52ZM73T.js", {"importedNames":["FOOTER_BADGE","FOOTER_LINKS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// src/app/components/footer/footer.ts
+
+
+var _forTrack0 = ($index, $item) => $item.href;
+function Footer_For_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "li", 2)(1, "a", 5);
+    __vite_ssr_import_2__.\u0275\u0275domElement(2, "i", 6);
+    __vite_ssr_import_2__.\u0275\u0275text(3);
+    __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+  };
+  if (rf & 2) {
+    const link_r1 = ctx.$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275domProperty("href", link_r1.href, __vite_ssr_import_2__.\u0275\u0275sanitizeUrl);
+    __vite_ssr_import_2__.\u0275\u0275attribute("target", link_r1.external ? "_blank" : null)("rel", link_r1.external ? "noopener noreferrer" : null);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275classMap(link_r1.icon);
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate1(" ", link_r1.label.trim(), " ");
+  }
+}
+var Footer = class _Footer {
+  footerLinks = __vite_ssr_import_0__.FOOTER_LINKS;
+  footerBadge = __vite_ssr_import_0__.FOOTER_BADGE;
+  static \u0275fac = function Footer_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Footer)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _Footer, selectors: [["app-footer"]], decls: 7, vars: 4, consts: [[1, "navbar"], [1, "nav", "flex-row"], [1, "footer-item"], ["target", "_blank", "rel", "noopener noreferrer", 3, "href"], [3, "src", "alt"], [3, "href"], ["aria-hidden", "true"]], template: function Footer_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "footer", 0)(1, "ul", 1);
+      __vite_ssr_import_2__.\u0275\u0275repeaterCreate(2, Footer_For_3_Template, 4, 6, "li", 2, _forTrack0);
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(4, "li")(5, "a", 3);
+      __vite_ssr_import_2__.\u0275\u0275domElement(6, "img", 4);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd()()()();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275repeater(ctx.footerLinks);
+      __vite_ssr_import_2__.\u0275\u0275advance(3);
+      __vite_ssr_import_2__.\u0275\u0275domProperty("href", ctx.footerBadge.href, __vite_ssr_import_2__.\u0275\u0275sanitizeUrl);
+      __vite_ssr_import_2__.\u0275\u0275advance();
+      __vite_ssr_import_2__.\u0275\u0275domProperty("src", ctx.footerBadge.imageSrc)("alt", ctx.footerBadge.alt);
+      __vite_ssr_import_2__.\u0275\u0275attribute("height", ctx.footerBadge.height);
+    }
+  }, styles: ["\n[_nghost-%COMP%] {\n  display: block;\n}\nfooter.navbar[_ngcontent-%COMP%] {\n  padding-top: 69px;\n}\nfooter[_ngcontent-%COMP%]   .nav[_ngcontent-%COMP%] {\n  gap: 1rem;\n  border-top: 1px solid #31373d;\n  width: 100%;\n  justify-content: space-evenly;\n  align-items: center;\n  padding-top: 0.75rem;\n  padding-bottom: 0.75rem;\n}\nfooter[_ngcontent-%COMP%]   .nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%] {\n  border: 2px solid transparent;\n  border-radius: 4px;\n}\nfooter[_ngcontent-%COMP%]   .nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%]:hover, \nfooter[_ngcontent-%COMP%]   .nav[_ngcontent-%COMP%]   a[_ngcontent-%COMP%]:focus-visible {\n  color: #8ab4f8;\n  border: 2px solid;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(Footer, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-footer", standalone: true, changeDetection: __vite_ssr_import_1__.ChangeDetectionStrategy.OnPush, template: `<footer class="navbar">
+  <ul class="nav flex-row">
+    @for (link of footerLinks; track link.href) {
+      <li class="footer-item">
+        <a
+          [href]="link.href"
+          [attr.target]="link.external ? '_blank' : null"
+          [attr.rel]="link.external ? 'noopener noreferrer' : null"
+        >
+          <i [class]="link.icon" aria-hidden="true"></i> {{ link.label.trim() }}
+        </a>
+      </li>
+    }
+    <li>
+      <a
+        [href]="footerBadge.href"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          [src]="footerBadge.imageSrc"
+          [alt]="footerBadge.alt"
+          [attr.height]="footerBadge.height"
+        >
+      </a>
+    </li>
+  </ul>
+</footer>
+`, styles: ["/* src/app/components/footer/footer.css */\n:host {\n  display: block;\n}\nfooter.navbar {\n  padding-top: 69px;\n}\nfooter .nav {\n  gap: 1rem;\n  border-top: 1px solid #31373d;\n  width: 100%;\n  justify-content: space-evenly;\n  align-items: center;\n  padding-top: 0.75rem;\n  padding-bottom: 0.75rem;\n}\nfooter .nav a {\n  border: 2px solid transparent;\n  border-radius: 4px;\n}\nfooter .nav a:hover,\nfooter .nav a:focus-visible {\n  color: #8ab4f8;\n  border: 2px solid;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(Footer, { className: "Footer", filePath: "src/app/components/footer/footer.ts", lineNumber: 11 });
+})();
+
+
+//# debugId=91b9fb2c-394d-5dcd-a015-126e1f23770e
+//# sourceMappingURL=chunk-TMILV5W5.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9jaHVuay1UTUlMVjVXNS5qcyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4Il0sW10sWyI3IiwiOCJdLHt9LCIvY2h1bmstSjUyWk03M1QuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;;;;;;ACGM,kEAAwB;AAMpB;AAA+C;AACjD,sDAAI;;;;AALF;AAAA;;AAIG;AAAA;AAA4C;AAAA;;;ADCnD,IAAO,SAAP,MAAO,QAAM;EACR,cAAc;EACd,cAAc;;qCAFZ,SAAM;EAAA;+FAAN,SAAM;AAAA;ACVnB,wEAAuB;AAEnB;AAWA,iEAAI;AAMA;AAKF,wDAAI,EACD,EACF;;;AAxBH;AAAA;AAaI;AAAA;AAKE;AAAA,qFAA4B;;;;;;kGDVzB,QAAM;UAPlB;uBACW,cAAY,YACV,MAAI,iBAGC,8CAAwB,QAAM;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAA;;;;mGAEpC,QAAM;AAAA","names":[],"ignoreList":[],"sources":["src/app/components/footer/footer.ts","src/app/components/footer/footer.html"],"sourcesContent":["import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { FOOTER_BADGE, FOOTER_LINKS } from '../../data/portfolio.data';\n\n@Component({\n  selector: 'app-footer',\n  standalone: true,\n  templateUrl: './footer.html',\n  styleUrl: './footer.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class Footer {\n  readonly footerLinks = FOOTER_LINKS;\n  readonly footerBadge = FOOTER_BADGE;\n}\n","<footer class=\"navbar\">\n  <ul class=\"nav flex-row\">\n    @for (link of footerLinks; track link.href) {\n      <li class=\"footer-item\">\n        <a\n          [href]=\"link.href\"\n          [attr.target]=\"link.external ? '_blank' : null\"\n          [attr.rel]=\"link.external ? 'noopener noreferrer' : null\"\n        >\n          <i [class]=\"link.icon\" aria-hidden=\"true\"></i> {{ link.label.trim() }}\n        </a>\n      </li>\n    }\n    <li>\n      <a\n        [href]=\"footerBadge.href\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n      >\n        <img\n          [src]=\"footerBadge.imageSrc\"\n          [alt]=\"footerBadge.alt\"\n          [attr.height]=\"footerBadge.height\"\n        >\n      </a>\n    </li>\n  </ul>\n</footer>\n"],"file":"/chunk-TMILV5W5.js"}

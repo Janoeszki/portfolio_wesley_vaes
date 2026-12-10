@@ -1,0 +1,99 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-HPUNRVN4.js", {"importedNames":["ImageLightbox"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+// src/app/components/image-lightbox/image-lightbox.spec.ts
+
+var MOCK_PROJECT = {
+	title: "SyntraPXL bal",
+	badge: "Scratch Project",
+	descriptions: ["Een opdracht waarbij wij bewegende voorwerpen diende in te stellen."],
+	imageSrc: "assets/syntrapxl_bal.png",
+	imageAlt: "SyntraPXL bal Scratch-project",
+	linkUrl: "https://scratch.mit.edu/projects/1384123061/",
+	linkLabel: "Speel SyntraPXL Bal op Scratch"
+};
+describe("ImageLightbox", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_2__.TestBed.configureTestingModule({ imports: [__vite_ssr_import_0__.ImageLightbox] }).compileComponents();
+	});
+	it("renders closed state with aria-hidden=\"true\" and no img element", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ImageLightbox));
+		await fixture.whenStable();
+		const root = fixture.nativeElement;
+		const overlay = root.querySelector("#imagePopupModal");
+		const img = root.querySelector("#imagePopupImg");
+		const title = root.querySelector("#imagePopupTitle");
+		expect(overlay).toBeTruthy();
+		expect(overlay.getAttribute("aria-hidden")).toBe("true");
+		expect(overlay.classList.contains("is-open")).toBe(false);
+		expect(img).toBeNull();
+		expect(title.textContent).toBe("");
+	});
+	it("renders title, src, alt and focuses close button when opened", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ImageLightbox));
+		await fixture.whenStable();
+		fixture.componentRef.setInput("project", MOCK_PROJECT);
+		await fixture.whenStable();
+		const root = fixture.nativeElement;
+		const overlay = root.querySelector("#imagePopupModal");
+		const img = root.querySelector("#imagePopupImg");
+		const title = root.querySelector("#imagePopupTitle");
+		const closeBtn = root.querySelector(".image-popup-close");
+		expect(overlay.classList.contains("is-open")).toBe(true);
+		expect(overlay.getAttribute("aria-hidden")).toBe("false");
+		expect(title.textContent).toBe(MOCK_PROJECT.title);
+		expect(img).toBeTruthy();
+		expect(img.getAttribute("src")).toBe(MOCK_PROJECT.imageSrc);
+		expect(img.getAttribute("alt")).toBe(MOCK_PROJECT.imageAlt);
+		expect(document.activeElement).toBe(closeBtn);
+	});
+	it("emits closed when close button is clicked", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ImageLightbox));
+		fixture.componentRef.setInput("project", MOCK_PROJECT);
+		await fixture.whenStable();
+		let closedCount = 0;
+		fixture.componentInstance.closed.subscribe(() => {
+			closedCount++;
+		});
+		const closeBtn = fixture.nativeElement.querySelector(".image-popup-close");
+		closeBtn.click();
+		expect(closedCount).toBe(1);
+	});
+	it("emits closed on overlay backdrop click but not on content click", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ImageLightbox));
+		fixture.componentRef.setInput("project", MOCK_PROJECT);
+		await fixture.whenStable();
+		let closedCount = 0;
+		fixture.componentInstance.closed.subscribe(() => {
+			closedCount++;
+		});
+		const root = fixture.nativeElement;
+		const content = root.querySelector(".image-popup-content");
+		const overlay = root.querySelector("#imagePopupModal");
+		content.click();
+		expect(closedCount).toBe(0);
+		overlay.click();
+		expect(closedCount).toBe(1);
+	});
+	it("emits closed on Escape key only when open", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.ImageLightbox));
+		await fixture.whenStable();
+		let closedCount = 0;
+		fixture.componentInstance.closed.subscribe(() => {
+			closedCount++;
+		});
+		document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+		expect(closedCount).toBe(0);
+		fixture.componentRef.setInput("project", MOCK_PROJECT);
+		await fixture.whenStable();
+		document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+		expect(closedCount).toBe(1);
+	});
+});
+//# debugId=33d21c8f-7447-56dd-8d23-c6648e45db6f
+//# sourceMappingURL=spec-app-components-image-lightbox-image-lightbox.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9zcmMvYXBwL2NvbXBvbmVudHMvaW1hZ2UtbGlnaHRib3gvaW1hZ2UtbGlnaHRib3guc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9jaHVuay1IUFVOUlZONC5qcyIsIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["image-lightbox.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { Project } from '../../models/portfolio.models';\nimport { ImageLightbox } from './image-lightbox';\n\nconst MOCK_PROJECT: Project = {\n  title: 'SyntraPXL bal',\n  badge: 'Scratch Project',\n  descriptions: ['Een opdracht waarbij wij bewegende voorwerpen diende in te stellen.'],\n  imageSrc: 'assets/syntrapxl_bal.png',\n  imageAlt: 'SyntraPXL bal Scratch-project',\n  linkUrl: 'https://scratch.mit.edu/projects/1384123061/',\n  linkLabel: 'Speel SyntraPXL Bal op Scratch',\n};\n\ndescribe('ImageLightbox', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [ImageLightbox],\n    }).compileComponents();\n  });\n\n  it('renders closed state with aria-hidden=\"true\" and no img element', async () => {\n    const fixture = TestBed.createComponent(ImageLightbox);\n    await fixture.whenStable();\n\n    const root = fixture.nativeElement as HTMLElement;\n    const overlay = root.querySelector('#imagePopupModal') as HTMLElement;\n    const img = root.querySelector('#imagePopupImg');\n    const title = root.querySelector('#imagePopupTitle') as HTMLElement;\n\n    expect(overlay).toBeTruthy();\n    expect(overlay.getAttribute('aria-hidden')).toBe('true');\n    expect(overlay.classList.contains('is-open')).toBe(false);\n    expect(img).toBeNull();\n    expect(title.textContent).toBe('');\n  });\n\n  it('renders title, src, alt and focuses close button when opened', async () => {\n    const fixture = TestBed.createComponent(ImageLightbox);\n    await fixture.whenStable();\n\n    fixture.componentRef.setInput('project', MOCK_PROJECT);\n    await fixture.whenStable();\n\n    const root = fixture.nativeElement as HTMLElement;\n    const overlay = root.querySelector('#imagePopupModal') as HTMLElement;\n    const img = root.querySelector('#imagePopupImg') as HTMLImageElement;\n    const title = root.querySelector('#imagePopupTitle') as HTMLElement;\n    const closeBtn = root.querySelector('.image-popup-close') as HTMLButtonElement;\n\n    expect(overlay.classList.contains('is-open')).toBe(true);\n    expect(overlay.getAttribute('aria-hidden')).toBe('false');\n    expect(title.textContent).toBe(MOCK_PROJECT.title);\n    expect(img).toBeTruthy();\n    expect(img.getAttribute('src')).toBe(MOCK_PROJECT.imageSrc);\n    expect(img.getAttribute('alt')).toBe(MOCK_PROJECT.imageAlt);\n    expect(document.activeElement).toBe(closeBtn);\n  });\n\n  it('emits closed when close button is clicked', async () => {\n    const fixture = TestBed.createComponent(ImageLightbox);\n    fixture.componentRef.setInput('project', MOCK_PROJECT);\n    await fixture.whenStable();\n\n    let closedCount = 0;\n    fixture.componentInstance.closed.subscribe(() => {\n      closedCount++;\n    });\n\n    const closeBtn = (fixture.nativeElement as HTMLElement).querySelector(\n      '.image-popup-close',\n    ) as HTMLButtonElement;\n    closeBtn.click();\n\n    expect(closedCount).toBe(1);\n  });\n\n  it('emits closed on overlay backdrop click but not on content click', async () => {\n    const fixture = TestBed.createComponent(ImageLightbox);\n    fixture.componentRef.setInput('project', MOCK_PROJECT);\n    await fixture.whenStable();\n\n    let closedCount = 0;\n    fixture.componentInstance.closed.subscribe(() => {\n      closedCount++;\n    });\n\n    const root = fixture.nativeElement as HTMLElement;\n    const content = root.querySelector('.image-popup-content') as HTMLElement;\n    const overlay = root.querySelector('#imagePopupModal') as HTMLElement;\n\n    content.click();\n    expect(closedCount).toBe(0);\n\n    overlay.click();\n    expect(closedCount).toBe(1);\n  });\n\n  it('emits closed on Escape key only when open', async () => {\n    const fixture = TestBed.createComponent(ImageLightbox);\n    await fixture.whenStable();\n\n    let closedCount = 0;\n    fixture.componentInstance.closed.subscribe(() => {\n      closedCount++;\n    });\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));\n    expect(closedCount).toBe(0);\n\n    fixture.componentRef.setInput('project', MOCK_PROJECT);\n    await fixture.whenStable();\n\n    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));\n    expect(closedCount).toBe(1);\n  });\n});\n"],"file":"/src/app/components/image-lightbox/image-lightbox.spec.ts"}

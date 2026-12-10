@@ -1,0 +1,110 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-4R3FIVZS.js", {"importedNames":["Education"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-TMILV5W5.js", {"importedNames":["Footer"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-LK762QNK.js", {"importedNames":["Hero"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-36XGUPGW.js", {"importedNames":["Navbar"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-TFXMGYBM.js", {"importedNames":["ProjectsCarousel"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/chunk-HPUNRVN4.js");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/chunk-N5K2RU7E.js", {"importedNames":["Skills"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/chunk-J52ZM73T.js", {"importedNames":["HERO_DATA"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+
+
+
+
+
+// src/app/app.spec.ts
+
+// src/app/app.ts
+
+
+var App = class _App {
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 7,
+		vars: 0,
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_11__.ɵɵelement(0, "app-navbar");
+				__vite_ssr_import_11__.ɵɵelementStart(1, "main");
+				__vite_ssr_import_11__.ɵɵelement(2, "app-hero")(3, "app-skills")(4, "app-projects-carousel")(5, "app-education");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelement(6, "app-footer");
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_3__.Navbar,
+			__vite_ssr_import_2__.Hero,
+			__vite_ssr_import_6__.Skills,
+			__vite_ssr_import_4__.ProjectsCarousel,
+			__vite_ssr_import_0__.Education,
+			__vite_ssr_import_1__.Footer
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_10__.Component,
+		args: [{
+			selector: "app-root",
+			imports: [
+				__vite_ssr_import_3__.Navbar,
+				__vite_ssr_import_2__.Hero,
+				__vite_ssr_import_6__.Skills,
+				__vite_ssr_import_4__.ProjectsCarousel,
+				__vite_ssr_import_0__.Education,
+				__vite_ssr_import_1__.Footer
+			],
+			changeDetection: __vite_ssr_import_10__.ChangeDetectionStrategy.OnPush,
+			template: "<app-navbar />\n<main>\n  <app-hero />\n  <app-skills />\n  <app-projects-carousel />\n  <app-education />\n</main>\n<app-footer />\n",
+			styles: ["/* src/app/app.css */\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "src/app/app.ts",
+		lineNumber: 16
+	});
+})();
+// src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_9__.TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_9__.TestBed.createComponent(App);
+		const app = fixture.componentInstance;
+		expect(app).toBeTruthy();
+	});
+	it("should render all portfolio sections and main hero heading", async () => {
+		const fixture = __vite_ssr_import_9__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const compiled = fixture.nativeElement;
+		expect(compiled.querySelector("app-navbar")).toBeTruthy();
+		expect(compiled.querySelector("app-hero")).toBeTruthy();
+		expect(compiled.querySelector("app-skills")).toBeTruthy();
+		expect(compiled.querySelector("app-projects-carousel")).toBeTruthy();
+		expect(compiled.querySelector("app-education")).toBeTruthy();
+		expect(compiled.querySelector("app-footer")).toBeTruthy();
+		const h1 = compiled.querySelector("h1");
+		expect(h1?.textContent?.trim()).toBe(__vite_ssr_import_7__.HERO_DATA.title);
+	});
+});
+//# debugId=15f28d99-4d2c-5e6f-9503-b3756c7f7960
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL3dlc2xlL0Rvd25sb2Fkcy9wcm9qZWN0ZW4vc3ludHJhcHhsX3Byb2plY3RzL3BvcnRmb2xpb193ZXNsZXlfdmFlcy9zcmMvYXBwL2FwcC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyJdLHt9LCIvY2h1bmstNFIzRklWWlMuanMiLCIvY2h1bmstVE1JTFY1VzUuanMiLCIvY2h1bmstTEs3NjJRTksuanMiLCIvY2h1bmstMzZYR1VQR1cuanMiLCIvY2h1bmstVEZYTUdZQk0uanMiLCIvY2h1bmstSFBVTlJWTjQuanMiLCIvY2h1bmstTjVLMlJVN0UuanMiLCIvY2h1bmstSjUyWk03M1QuanMiLCIvY2h1bmstQ0daQlY2QkQuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;;;;AAAA;ACAA;;;;;;;;;;;;;;;;AAeM,IAAO,MAAP,MAAO,KAAG;;mCAAH,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;ICfhB,uBAAAA,UAAA;IACA,uBAAAC,eAAA;IACE,uBAAAD,UAAA,eAAY,iBACE,4BACW;IAE3B,uBAAAE,aAAA;IACA,uBAAAF,UAAA;;;;GDGY;GAAQ;GAAM;GAAQ;GAAkB;GAAW;EAAM;EAAA;CAAA;;;6FAKxD,KAAG;QAPf;;aACW;GAAU,SACX;IAAC;IAAQ;IAAM;IAAQ;IAAkB;IAAW;GAAM;GAAC,iBAGnD,+CAAwB;GAAM;GAAA;EAAA;;;;8FAEpC,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADXhB,SAAS,aAAa;CACpB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB,EACnC,SAAS,CAAC,GAAG,EACf,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,+BAA+B;EAChC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,MAAM,QAAQ;EACpB,OAAO,GAAG,EAAE,WAAW;CACzB,CAAC;CAED,GAAG,8DAA8D,YAAY;EAC3E,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,WAAW,QAAQ;EAEzB,OAAO,SAAS,cAAc,YAAY,CAAC,EAAE,WAAW;EACxD,OAAO,SAAS,cAAc,UAAU,CAAC,EAAE,WAAW;EACtD,OAAO,SAAS,cAAc,YAAY,CAAC,EAAE,WAAW;EACxD,OAAO,SAAS,cAAc,uBAAuB,CAAC,EAAE,WAAW;EACnE,OAAO,SAAS,cAAc,eAAe,CAAC,EAAE,WAAW;EAC3D,OAAO,SAAS,cAAc,YAAY,CAAC,EAAE,WAAW;EAExD,MAAM,KAAK,SAAS,cAAc,IAAI;EACtC,OAAO,IAAI,aAAa,KAAK,CAAC,EAAE,KAAK,gCAAU,KAAK;CACtD,CAAC;AACH,CAAC","names":["\\u0275\\u0275element","\\u0275\\u0275elementStart","\\u0275\\u0275elementEnd"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { App } from './app';\nimport { HERO_DATA } from './data/portfolio.data';\n\ndescribe('App', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [App],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(App);\n    const app = fixture.componentInstance;\n    expect(app).toBeTruthy();\n  });\n\n  it('should render all portfolio sections and main hero heading', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const compiled = fixture.nativeElement as HTMLElement;\n\n    expect(compiled.querySelector('app-navbar')).toBeTruthy();\n    expect(compiled.querySelector('app-hero')).toBeTruthy();\n    expect(compiled.querySelector('app-skills')).toBeTruthy();\n    expect(compiled.querySelector('app-projects-carousel')).toBeTruthy();\n    expect(compiled.querySelector('app-education')).toBeTruthy();\n    expect(compiled.querySelector('app-footer')).toBeTruthy();\n\n    const h1 = compiled.querySelector('h1');\n    expect(h1?.textContent?.trim()).toBe(HERO_DATA.title);\n  });\n});\n","import { ChangeDetectionStrategy, Component } from '@angular/core';\nimport { Education } from './components/education/education';\nimport { Footer } from './components/footer/footer';\nimport { Hero } from './components/hero/hero';\nimport { Navbar } from './components/navbar/navbar';\nimport { ProjectsCarousel } from './components/projects-carousel/projects-carousel';\nimport { Skills } from './components/skills/skills';\n\n@Component({\n  selector: 'app-root',\n  imports: [Navbar, Hero, Skills, ProjectsCarousel, Education, Footer],\n  templateUrl: './app.html',\n  styleUrl: './app.css',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n})\nexport class App {}\n","<app-navbar />\n<main>\n  <app-hero />\n  <app-skills />\n  <app-projects-carousel />\n  <app-education />\n</main>\n<app-footer />\n"],"file":"/src/app/app.spec.ts"}

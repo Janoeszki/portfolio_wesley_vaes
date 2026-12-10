@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { CONTACT_LINKS, NAV_LINKS, PORTFOLIO_PROFILE } from '../../data/portfolio.data';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -14,6 +15,7 @@ import { CONTACT_LINKS, NAV_LINKS, PORTFOLIO_PROFILE } from '../../data/portfoli
 })
 export class Navbar {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly themeService = inject(ThemeService);
 
   readonly profile = PORTFOLIO_PROFILE;
   readonly navLinks = NAV_LINKS;
@@ -22,6 +24,11 @@ export class Navbar {
   readonly isMenuOpen = signal(false);
   readonly isContactOpen = signal(false);
   readonly activeSection = signal('#aboutme');
+  readonly isLightTheme = this.themeService.isLight;
+
+  toggleTheme(): void {
+    this.themeService.toggle();
+  }
 
   toggleMenu(): void {
     this.isMenuOpen.update((open) => !open);

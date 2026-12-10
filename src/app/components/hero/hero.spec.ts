@@ -14,7 +14,7 @@ describe('Hero', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the main h1#aboutme heading and intro paragraph', async () => {
+  it('should render the main h1#aboutme heading, headline, and summary', async () => {
     const fixture = TestBed.createComponent(Hero);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -22,23 +22,41 @@ describe('Hero', () => {
     const heading = el.querySelector('h1#aboutme');
     expect(heading?.textContent?.trim()).toBe(HERO_DATA.title);
 
-    const intro = el.querySelector('section.hero > p');
-    expect(intro?.textContent?.trim()).toBe(HERO_DATA.intro);
+    const headline = el.querySelector('.hero-headline');
+    expect(headline?.textContent?.trim()).toBe(HERO_DATA.headline);
+
+    const summary = el.querySelector('.hero-summary');
+    expect(summary?.textContent?.trim()).toBe(HERO_DATA.summary);
   });
 
-  it('should render the periods heading and 2 intern-period-box items', async () => {
+  it('should render 3 workflow steps inside the workflow Bento tile', async () => {
     const fixture = TestBed.createComponent(Hero);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    const subheading = el.querySelector('h2.h2');
-    expect(subheading?.textContent?.trim()).toBe(HERO_DATA.periodsHeading);
+    const workflowHeading = el.querySelector('#workflow-heading');
+    expect(workflowHeading?.textContent?.trim()).toBe(HERO_DATA.workflowHeading);
 
-    const boxes = el.querySelectorAll('.intern-periods .intern-period-box');
-    expect(boxes.length).toBe(2);
-    expect(boxes[0].textContent).toContain(HERO_DATA.periods[0].title);
-    expect(boxes[0].textContent).toContain(HERO_DATA.periods[0].period);
-    expect(boxes[1].textContent).toContain(HERO_DATA.periods[1].title);
-    expect(boxes[1].textContent).toContain(HERO_DATA.periods[1].period);
+    const steps = el.querySelectorAll('.workflow-list .workflow-step');
+    expect(steps.length).toBe(3);
+    HERO_DATA.workflowSteps.forEach((step, idx) => {
+      expect(steps[idx].textContent).toContain(step.step);
+      expect(steps[idx].textContent).toContain(step.title);
+    });
+  });
+
+  it('should render all 3 GitHub tech stack Bento tiles', async () => {
+    const fixture = TestBed.createComponent(Hero);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const stackTiles = el.querySelectorAll('.bento-stack .stack-tile');
+    expect(stackTiles.length).toBe(3);
+
+    expect(stackTiles[0].querySelector('.stack-title')?.textContent).toContain('Frontend & 3D');
+    expect(stackTiles[1].querySelector('.stack-title')?.textContent).toContain('Backend & Data');
+    expect(stackTiles[2].querySelector('.stack-title')?.textContent).toContain(
+      'Tools, Platforms & AI Agents',
+    );
   });
 });

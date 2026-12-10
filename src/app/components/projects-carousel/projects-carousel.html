@@ -25,7 +25,7 @@
   </div>
 
   <div class="projects-grid">
-    @for (project of filteredProjects(); track project.title) {
+    @for (project of paginatedProjects(); track project.title) {
       <article
         class="card project-card"
         [class.is-previewable]="!!project.imageSrc"
@@ -70,6 +70,28 @@
       </article>
     }
   </div>
+
+  @if (totalPages() > 1) {
+    <nav class="projects-pagination" aria-label="Projecten paginering">
+      <button type="button" class="pagination-btn" [disabled]="!canGoPrev()" (click)="prevPage()">
+        Vorige
+      </button>
+      @for (page of pageNumbers(); track page) {
+        <button
+          type="button"
+          class="pagination-btn pagination-page"
+          [class.is-active]="currentPage() === page"
+          [attr.aria-current]="currentPage() === page ? 'page' : null"
+          (click)="goToPage(page)"
+        >
+          {{ page }}
+        </button>
+      }
+      <button type="button" class="pagination-btn" [disabled]="!canGoNext()" (click)="nextPage()">
+        Volgende
+      </button>
+    </nav>
+  }
 </section>
 
 <app-image-lightbox [project]="selectedProject()" (closed)="onLightboxClosed()" />

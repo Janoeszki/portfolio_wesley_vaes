@@ -124,18 +124,18 @@ p {
 
 .btn,
 .btn-primary {
-  --bs-btn-bg: var(--accent-primary);
-  --bs-btn-color: var(--bg-canvas);
-  --bs-btn-border-color: var(--accent-primary);
-  --bs-btn-hover-bg: var(--accent-primary-hover);
-  --bs-btn-hover-color: var(--bg-canvas);
-  --bs-btn-hover-border-color: var(--accent-primary-hover);
-  --bs-btn-active-bg: var(--accent-primary-hover);
-  --bs-btn-active-color: var(--bg-canvas);
-  --bs-btn-active-border-color: var(--accent-primary-hover);
-  background-color: var(--accent-primary);
-  color: var(--bg-canvas);
-  border: 1px solid var(--accent-primary);
+  --bs-btn-bg: var(--accent-primary-tint);
+  --bs-btn-color: var(--accent-primary);
+  --bs-btn-border-color: var(--accent-primary-border);
+  --bs-btn-hover-bg: var(--bg-surface-hover);
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-border-color: var(--accent-primary);
+  --bs-btn-active-bg: var(--bg-surface-hover);
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-border-color: var(--accent-primary);
+  background-color: var(--accent-primary-tint);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary-border);
   border-radius: var(--radius-btn);
   font-size: 0.9rem;
   font-weight: 600;
@@ -144,9 +144,9 @@ p {
 
 .btn:hover,
 .btn-primary:hover {
-  color: var(--bg-canvas);
-  background-color: var(--accent-primary-hover);
-  border-color: var(--accent-primary-hover);
+  color: var(--text-primary);
+  background-color: var(--bg-surface-hover);
+  border-color: var(--accent-primary);
 }
 
 .btn:focus-visible,

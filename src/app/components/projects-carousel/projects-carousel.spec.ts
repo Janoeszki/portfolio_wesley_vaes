@@ -9,7 +9,7 @@ describe('ProjectsCarousel', () => {
     }).compileComponents();
   });
 
-  it('renders all 8 projects with rel="noopener noreferrer" on CTA links and button role on image-backed cards', async () => {
+  it('renders 3 projects on page 1 with pagination controls and rel="noopener noreferrer" on CTA links', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
@@ -17,24 +17,63 @@ describe('ProjectsCarousel', () => {
     const cards = Array.from(root.querySelectorAll('.projects-grid .project-card'));
     const links = Array.from(root.querySelectorAll('.projects-grid a.btn-primary'));
 
-    expect(cards).toHaveLength(PROJECTS.length);
     expect(PROJECTS).toHaveLength(8);
+    expect(cards).toHaveLength(3);
 
     const previewableCards = cards.filter((card) => card.classList.contains('is-previewable'));
-    expect(previewableCards).toHaveLength(PROJECTS.filter((p) => !!p.imageSrc).length);
+    expect(previewableCards).toHaveLength(2);
     for (const card of previewableCards) {
       expect(card.getAttribute('tabindex')).toBe('0');
       expect(card.getAttribute('role')).toBe('button');
     }
 
-    expect(links).toHaveLength(PROJECTS.length);
+    expect(links).toHaveLength(3);
     for (const link of links) {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     }
+
+    const pageButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('.projects-pagination .pagination-page'),
+    );
+    expect(pageButtons.map((b) => b.textContent?.trim())).toEqual(['1', '2', '3']);
+    expect(pageButtons[0].getAttribute('aria-current')).toBe('page');
   });
 
-  it('filters projects accurately when category buttons are clicked', async () => {
+  it('navigates across pages via Vorige, page numbers, and Volgende', async () => {
+    const fixture = TestBed.createComponent(ProjectsCarousel);
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const getButtons = () =>
+      Array.from(root.querySelectorAll<HTMLButtonElement>('.projects-pagination .pagination-btn'));
+
+    expect(getButtons()[0].disabled).toBe(true);
+    expect(getButtons()[4].disabled).toBe(false);
+
+    // Click Volgende -> page 2 (3 projects)
+    getButtons()[4].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(3);
+    expect(getButtons()[2].getAttribute('aria-current')).toBe('page');
+    expect(getButtons()[0].disabled).toBe(false);
+    expect(getButtons()[4].disabled).toBe(false);
+
+    // Click page 3 -> remaining 2 projects
+    getButtons()[3].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(2);
+    expect(getButtons()[3].getAttribute('aria-current')).toBe('page');
+    expect(getButtons()[4].disabled).toBe(true);
+
+    // Click Vorige -> back to page 2
+    getButtons()[0].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(3);
+    expect(getButtons()[2].getAttribute('aria-current')).toBe('page');
+  });
+
+  it('filters projects accurately and resets pagination to page 1', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
@@ -49,24 +88,39 @@ describe('ProjectsCarousel', () => {
       'Web & Angular (4)',
       'Basis (2)',
     ]);
-    expect(filterButtons[0].getAttribute('aria-pressed')).toBe('true');
+
+    // Move to page 2 first, then filter to AI & 3D (2) -> resets to page 1 and hides pagination
+    const nextBtn = root.querySelectorAll<HTMLButtonElement>(
+      '.projects-pagination .pagination-btn',
+    )[4];
+    nextBtn.click();
+    await fixture.whenStable();
 
     filterButtons[1].click();
     await fixture.whenStable();
     expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(2);
-    expect(filterButtons[1].getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.projects-pagination')).toBeNull();
 
+    // Filter to Web & Angular (4) -> 3 on page 1, 1 on page 2
     filterButtons[2].click();
     await fixture.whenStable();
-    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(4);
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(3);
+    const webPages = root.querySelectorAll<HTMLButtonElement>('.projects-pagination .pagination-page');
+    expect(webPages).toHaveLength(2);
+    webPages[1].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(1);
 
+    // Filter to Basis (2) -> 2 cards, no pagination
     filterButtons[3].click();
     await fixture.whenStable();
     expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(2);
+    expect(root.querySelector('.projects-pagination')).toBeNull();
 
+    // Back to Alle (8) -> page 1 with 3 cards
     filterButtons[0].click();
     await fixture.whenStable();
-    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(8);
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(3);
   });
 
   it('opens lightbox on previewable card click and restores focus when closed', async () => {

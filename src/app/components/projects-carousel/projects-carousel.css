@@ -63,11 +63,57 @@
   cursor: not-allowed;
 }
 
+.projects-stage {
+  overflow-x: clip;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 1.25rem;
+}
+
+.slide-next-0,
+.slide-next-1 {
+  --slide-x: 28px;
+}
+
+.slide-prev-0,
+.slide-prev-1 {
+  --slide-x: -28px;
+}
+
+.slide-next-0,
+.slide-prev-0 {
+  animation: slideInA 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-next-1,
+.slide-prev-1 {
+  animation: slideInB 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideInA {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-x, 28px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInB {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-x, 28px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .project-card {
@@ -198,5 +244,14 @@
   .pagination-btn {
     padding: 0.35rem 0.6rem;
     font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-next-0,
+  .slide-next-1,
+  .slide-prev-0,
+  .slide-prev-1 {
+    animation: none;
   }
 }

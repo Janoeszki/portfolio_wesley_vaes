@@ -3,39 +3,26 @@ import { PROJECTS } from '../../data/portfolio.data';
 import { ProjectsCarousel } from './projects-carousel';
 
 describe('ProjectsCarousel', () => {
-  const originalInnerWidth = window.innerWidth;
-
   beforeEach(async () => {
-    Object.defineProperty(window, 'innerWidth', {
-      configurable: true,
-      writable: true,
-      value: 1024,
-    });
     await TestBed.configureTestingModule({
       imports: [ProjectsCarousel],
     }).compileComponents();
   });
 
-  afterEach(() => {
-    Object.defineProperty(window, 'innerWidth', {
-      configurable: true,
-      writable: true,
-      value: originalInnerWidth,
-    });
-  });
-
-  it('renders all 7 projects with tabindex="0" on every card and rel="noopener noreferrer" on CTA links', async () => {
+  it('renders all 8 projects with rel="noopener noreferrer" on CTA links and button role on image-backed cards', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    const cards = Array.from(root.querySelectorAll('.carousel-item .card'));
-    const links = Array.from(root.querySelectorAll('.carousel-item a.btn-primary'));
+    const cards = Array.from(root.querySelectorAll('.projects-grid .project-card'));
+    const links = Array.from(root.querySelectorAll('.projects-grid a.btn-primary'));
 
     expect(cards).toHaveLength(PROJECTS.length);
-    expect(PROJECTS).toHaveLength(7);
+    expect(PROJECTS).toHaveLength(8);
 
-    for (const card of cards) {
+    const previewableCards = cards.filter((card) => card.classList.contains('is-previewable'));
+    expect(previewableCards).toHaveLength(PROJECTS.filter((p) => !!p.imageSrc).length);
+    for (const card of previewableCards) {
       expect(card.getAttribute('tabindex')).toBe('0');
       expect(card.getAttribute('role')).toBe('button');
     }
@@ -47,67 +34,47 @@ describe('ProjectsCarousel', () => {
     }
   });
 
-  it('disables Prev initially, increments index on Next, and disables Next at maxIndex', async () => {
+  it('filters projects accurately when category buttons are clicked', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    const buttons = root.querySelectorAll<HTMLButtonElement>('.carousel-controls button');
-    const prevBtn = buttons[0];
-    const nextBtn = buttons[1];
+    const filterButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('.project-filters .project-filter-btn'),
+    );
 
-    expect(prevBtn.disabled).toBe(true);
-    expect(nextBtn.disabled).toBe(false);
+    expect(filterButtons.map((b) => b.textContent?.trim())).toEqual([
+      'Alle (8)',
+      'AI & 3D (2)',
+      'Web & Angular (4)',
+      'Basis (2)',
+    ]);
+    expect(filterButtons[0].getAttribute('aria-pressed')).toBe('true');
 
-    // At 1024px (3 visible items), maxIndex for 7 projects is 4.
-    for (let step = 0; step < 4; step++) {
-      nextBtn.click();
-      await fixture.whenStable();
-    }
-
-    const items = Array.from(root.querySelectorAll('.carousel-item'));
-    expect(items[4].classList.contains('active')).toBe(true);
-    expect(prevBtn.disabled).toBe(false);
-    expect(nextBtn.disabled).toBe(true);
-
-    prevBtn.click();
+    filterButtons[1].click();
     await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(2);
+    expect(filterButtons[1].getAttribute('aria-pressed')).toBe('true');
 
-    expect(items[3].classList.contains('active')).toBe(true);
-    expect(nextBtn.disabled).toBe(false);
+    filterButtons[2].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(4);
+
+    filterButtons[3].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(2);
+
+    filterButtons[0].click();
+    await fixture.whenStable();
+    expect(root.querySelectorAll('.projects-grid .project-card')).toHaveLength(8);
   });
 
-  it('updates visibleCount on window resize and clamps currentIndex', async () => {
+  it('opens lightbox on previewable card click and restores focus when closed', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    const nextBtn = root.querySelectorAll<HTMLButtonElement>('.carousel-controls button')[1];
-
-    for (let step = 0; step < 4; step++) {
-      nextBtn.click();
-      await fixture.whenStable();
-    }
-    expect(nextBtn.disabled).toBe(true);
-
-    Object.defineProperty(window, 'innerWidth', {
-      configurable: true,
-      writable: true,
-      value: 800,
-    });
-    window.dispatchEvent(new Event('resize'));
-    await fixture.whenStable();
-
-    // At 800px (2 visible items), maxIndex is 5, so Next becomes enabled.
-    expect(nextBtn.disabled).toBe(false);
-  });
-
-  it('opens lightbox on card click and restores focus to card when closed', async () => {
-    const fixture = TestBed.createComponent(ProjectsCarousel);
-    await fixture.whenStable();
-
-    const root = fixture.nativeElement as HTMLElement;
-    const firstCard = root.querySelector('.carousel-item .card') as HTMLElement;
+    const firstCard = root.querySelector('.projects-grid .project-card.is-previewable') as HTMLElement;
     const overlay = root.querySelector('#imagePopupModal') as HTMLElement;
 
     expect(overlay.classList.contains('is-open')).toBe(false);
@@ -126,12 +93,12 @@ describe('ProjectsCarousel', () => {
     expect(document.activeElement).toBe(firstCard);
   });
 
-  it('opens lightbox on Enter and Space keydown on card', async () => {
+  it('opens lightbox on Enter and Space keydown on previewable cards', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    const cards = root.querySelectorAll<HTMLElement>('.carousel-item .card');
+    const cards = root.querySelectorAll<HTMLElement>('.projects-grid .project-card.is-previewable');
     const overlay = root.querySelector('#imagePopupModal') as HTMLElement;
     const closeBtn = root.querySelector('.image-popup-close') as HTMLButtonElement;
 
@@ -150,20 +117,27 @@ describe('ProjectsCarousel', () => {
     expect(root.querySelector('#imagePopupTitle')?.textContent).toBe(PROJECTS[1].title);
   });
 
-  it('does not open lightbox when CTA link inside card is clicked', async () => {
+  it('does not open lightbox when CTA link inside card or placeholder card is clicked', async () => {
     const fixture = TestBed.createComponent(ProjectsCarousel);
     await fixture.whenStable();
 
     const root = fixture.nativeElement as HTMLElement;
-    const ctaLink = root.querySelector('.carousel-item a.btn-primary') as HTMLAnchorElement;
+    const ctaLink = root.querySelector('.projects-grid a.btn-primary') as HTMLAnchorElement;
     const overlay = root.querySelector('#imagePopupModal') as HTMLElement;
 
-    // Prevent jsdom navigation warning while still bubbling click to the card.
     ctaLink.addEventListener('click', (event) => event.preventDefault());
     ctaLink.click();
     await fixture.whenStable();
 
     expect(overlay.classList.contains('is-open')).toBe(false);
     expect(root.querySelector('#imagePopupImg')).toBeNull();
+
+    const placeholderCard = root.querySelector(
+      '.projects-grid .project-card:not(.is-previewable)',
+    ) as HTMLElement;
+    placeholderCard.click();
+    await fixture.whenStable();
+
+    expect(overlay.classList.contains('is-open')).toBe(false);
   });
 });

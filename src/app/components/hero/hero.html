@@ -1,13 +1,45 @@
 <section class="hero">
-  <h1 id="aboutme">{{ hero.title }}</h1>
-  <p>{{ hero.intro }}</p>
+  <div class="bento-top">
+    <div class="bento-tile bento-bio">
+      <span class="hero-eyebrow">{{ hero.eyebrow }}</span>
+      <h1 id="aboutme">{{ hero.title }}</h1>
+      <p class="hero-headline">{{ hero.headline }}</p>
+      <p class="hero-summary">{{ hero.summary }}</p>
 
-  <h2 class="h2">{{ hero.periodsHeading }}</h2>
-  <div class="intern-periods">
-    @for (period of hero.periods; track period.title) {
-      <div class="intern-period-box">
-        <p>{{ period.title }}</p>
-        <p>{{ period.period }}</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Bekijk projecten</a>
+        <a href="#internship" class="btn btn-ghost">Werkplekleren info</a>
+      </div>
+    </div>
+
+    <aside class="bento-tile bento-workflow" aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading" class="workflow-heading">{{ hero.workflowHeading }}</h2>
+      <ol class="workflow-list">
+        @for (item of hero.workflowSteps; track item.step) {
+          <li class="workflow-step">
+            <span class="workflow-num" [class.is-warm]="item.accent === 'warm'">{{ item.step }}</span>
+            <div class="workflow-copy">
+              <strong>{{ item.title }}</strong>
+              <p>{{ item.detail }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </aside>
+  </div>
+
+  <div class="bento-stack">
+    @for (group of hero.techStackGroups; track group.title) {
+      <div class="bento-tile stack-tile">
+        <h2 class="stack-title">
+          <i [class]="group.icon" aria-hidden="true"></i>
+          {{ group.title }}
+        </h2>
+        <div class="stack-chips">
+          @for (item of group.items; track item) {
+            <span class="stack-chip">{{ item }}</span>
+          }
+        </div>
       </div>
     }
   </div>

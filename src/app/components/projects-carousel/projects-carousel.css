@@ -24,7 +24,8 @@
   gap: 0.45rem;
 }
 
-.project-filter-btn {
+.project-filter-btn,
+.pagination-btn {
   padding: 0.4rem 0.75rem;
   border-radius: var(--radius-btn);
   border: 1px solid var(--border-subtle);
@@ -34,27 +35,35 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 
 .project-filter-btn:hover,
-.project-filter-btn:focus-visible {
+.project-filter-btn:focus-visible,
+.pagination-btn:hover:not(:disabled),
+.pagination-btn:focus-visible:not(:disabled) {
   border-color: var(--accent-primary);
   color: var(--text-primary);
   outline: none;
 }
 
-.project-filter-btn.is-active {
-  background-color: var(--accent-primary);
+.project-filter-btn.is-active,
+.pagination-btn.is-active {
+  background-color: var(--accent-primary-tint);
   border-color: var(--accent-primary);
-  color: var(--bg-canvas);
+  color: var(--accent-primary);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .project-card {
@@ -79,6 +88,10 @@
 
 .project-thumb-wrap {
   aspect-ratio: 16 / 10;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-canvas);
@@ -87,8 +100,9 @@
 .project-thumb {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  border-radius: var(--radius-badge);
 }
 
 .project-placeholder {
@@ -148,4 +162,29 @@
 .project-card .btn-primary {
   align-self: flex-start;
   margin-top: auto;
+}
+
+.projects-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pagination-page {
+  min-width: 2.25rem;
+}
+
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }

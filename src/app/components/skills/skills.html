@@ -1,35 +1,55 @@
 <section class="skills">
   <div class="line"></div>
 
-  <h2 id="skills" class="h1">Skills &amp; Tools</h2>
-  <h3 class="h2">Beheersde Skills &amp; Tools bij aanvang werkplekleren</h3>
-
-  <div class="skill-cards">
-    @for (category of categories; track category.title) {
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title">
-            @for (icon of category.icons; track icon) {
-              <i [class]="icon" aria-hidden="true"></i>
-            }
-            {{ category.title }}
-          </h5>
-          <ul>
-            @for (item of category.items; track item.name) {
-              <li>
-                {{ item.name }}
-                @if (item.subItems?.length) {
-                  <ul>
-                    @for (subItem of item.subItems; track subItem) {
-                      <li>{{ subItem }}</li>
-                    }
-                  </ul>
-                }
-              </li>
-            }
-          </ul>
-        </div>
+  <div class="internship-band">
+    <div class="internship-header">
+      <div>
+        <span class="internship-eyebrow">Apart deel: Werkplekleren</span>
+        <h2 id="internship" class="h1">Werkplekleren &amp; Stageprofiel</h2>
       </div>
-    }
+      <span class="internship-hours">29/03 t.e.m. 14/05 (~235 uur)</span>
+    </div>
+
+    <p class="internship-intro">{{ hero.intro }}</p>
+
+    <div class="intern-periods">
+      @for (period of hero.periods; track period.title) {
+        <div class="intern-period-box">
+          <p>{{ period.title }}</p>
+          <p>{{ period.period }}</p>
+        </div>
+      }
+    </div>
+
+    <h3 id="skills" class="h2">Beheersde Skills &amp; Tools bij aanvang werkplekleren</h3>
+
+    <div class="skill-cards">
+      @for (category of categories; track category.title) {
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">
+              @for (icon of category.icons; track icon) {
+                <i [class]="icon" aria-hidden="true"></i>
+              }
+              {{ category.title }}
+            </h5>
+            <ul>
+              @for (item of category.items; track item.name) {
+                <li>
+                  {{ item.name }}
+                  @if (item.subItems?.length) {
+                    <ul>
+                      @for (subItem of item.subItems; track subItem) {
+                        <li>{{ subItem }}</li>
+                      }
+                    </ul>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
   </div>
 </section>

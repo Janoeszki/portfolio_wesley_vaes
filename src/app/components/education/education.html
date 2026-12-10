@@ -43,12 +43,12 @@
       <div class="quest-legend" aria-label="Skill progress legend">
         @for (rank of questLegend; track rank.level) {
         <span class="quest-legend-item" [title]="rank.description">
+          <span class="quest-legend-label">{{ rank.label }}</span>
           <span class="quest-pips" aria-hidden="true">
             @for (pip of pipSlots; track pip) {
             <span class="quest-pip" [class.is-filled]="pip <= rank.level"></span>
             }
           </span>
-          <span>{{ rank.label }}</span>
         </span>
         }
       </div>
@@ -78,13 +78,13 @@
                   @if (skill.level !== undefined) {
                   <span class="quest-meter"
                     [attr.aria-label]="skill.name + ': ' + skill.level + ' of 4, ' + questRanks[skill.level].label">
+                    <span class="quest-label" [class.is-mastered]="skill.level === 4">
+                      {{ questRanks[skill.level].label }}
+                    </span>
                     <span class="quest-pips" aria-hidden="true">
                       @for (pip of pipSlots; track pip) {
                       <span class="quest-pip" [class.is-filled]="pip <= skill.level"></span>
                       }
-                    </span>
-                    <span class="quest-label" [class.is-mastered]="skill.level === 4">
-                      {{ questRanks[skill.level].label }}
                     </span>
                   </span>
                   }
@@ -106,13 +106,13 @@
                       @if (child.level !== undefined) {
                       <span class="quest-meter"
                         [attr.aria-label]="child.name + ': ' + child.level + ' of 4, ' + questRanks[child.level].label">
+                        <span class="quest-label" [class.is-mastered]="child.level === 4">
+                          {{ questRanks[child.level].label }}
+                        </span>
                         <span class="quest-pips" aria-hidden="true">
                           @for (pip of pipSlots; track pip) {
                           <span class="quest-pip" [class.is-filled]="pip <= child.level"></span>
                           }
-                        </span>
-                        <span class="quest-label" [class.is-mastered]="child.level === 4">
-                          {{ questRanks[child.level].label }}
                         </span>
                       </span>
                       }

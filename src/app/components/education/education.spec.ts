@@ -90,7 +90,7 @@ describe('Education', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     const legendLabels = Array.from(
-      el.querySelectorAll('.quest-legend .quest-legend-item > span:last-child'),
+      el.querySelectorAll('.quest-legend .quest-legend-label'),
     ).map((node) => node.textContent?.trim());
     expect(legendLabels).toEqual(['Queued', 'Started', 'Practiced', 'Proven', 'Mastered']);
 

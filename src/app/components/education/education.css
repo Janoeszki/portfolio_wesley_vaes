@@ -65,19 +65,25 @@
 }
 
 .quest-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.85rem;
-  margin-bottom: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  padding: 0.55rem 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
 .quest-legend-item {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
+  text-align: center;
 }
 
 .quest-summary {
@@ -120,7 +126,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem 0.75rem;
-  padding: 0.22rem 0;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.quest-list>li:first-child>.quest-skill-row,
+.quest-sublist>li:first-child>.quest-skill-row {
+  border-top: 0;
 }
 
 .quest-skill-info {
@@ -140,8 +152,9 @@
 
 .quest-meter {
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.28rem;
   margin-left: auto;
 }
 
@@ -165,7 +178,8 @@
 .quest-label {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  min-width: 4.75rem;
+  line-height: 1.1;
+  min-width: 0;
   text-align: right;
   color: var(--text-secondary);
 }

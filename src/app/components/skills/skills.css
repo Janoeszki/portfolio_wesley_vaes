@@ -115,3 +115,26 @@
 .skill-cards li {
   color: var(--text-secondary, #c9d1d9);
 }
+
+.skill-cards .card {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-cards .card:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+.skill-cards .card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.skill-cards li {
+  color: var(--text-secondary);
+}

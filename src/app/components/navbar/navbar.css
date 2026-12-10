@@ -6,36 +6,71 @@
 }
 
 .avatar-img {
-  border-radius: 30px;
-  margin-right: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.brand-dot {
+  color: var(--accent-primary);
 }
 
 .navbar.sticky-top.navbar-expand-lg {
-  background-color: #0d1117;
+  background-color: var(--bg-canvas);
   flex-direction: row;
   justify-content: space-evenly;
-  padding: 0 0 0 16px;
-  border-bottom: 1px solid #31373d;
+  padding: 0.5rem 0.75rem 0.5rem 16px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.navbar.sticky-top.navbar-expand-lg .nav-link,
 .navbar.sticky-top.navbar-expand-lg .navbar-brand {
-  color: #e6edf3;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.navbar.sticky-top.navbar-expand-lg .nav-link {
+  color: var(--text-secondary);
+}
+
+.navbar.sticky-top.navbar-expand-lg .nav-link.active {
+  color: var(--accent-primary);
+  font-weight: 600;
 }
 
 .navbar.sticky-top.navbar-expand-lg .nav-link,
 .navbar.sticky-top.navbar-expand-lg .navbar-brand,
 .dropdown-item {
   border: 2px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--radius-btn);
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .navbar.sticky-top.navbar-expand-lg .nav-link:hover,
 .navbar.sticky-top.navbar-expand-lg .nav-link:focus-visible,
 .dropdown-item:hover,
 .dropdown-item:focus-visible {
-  color: #8ab4f8;
-  border: 2px solid;
+  color: var(--accent-primary);
+  border: 2px solid var(--accent-primary);
 }
 
 @media (max-width: 992px) {
@@ -46,17 +81,23 @@
 }
 
 .navbar-toggler {
-  background-color: #e6edf3;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+}
+
+.navbar-toggler-icon {
+  filter: invert(0.92);
 }
 
 .dropdown-menu.show {
-  background-color: #161b22;
-  border: 1px solid #31373d;
-  border-radius: 4px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
 }
 
 .dropdown-item {
-  color: #e6edf3;
+  color: var(--text-primary);
   width: auto;
   padding: 4px 8px;
 }

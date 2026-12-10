@@ -7,12 +7,29 @@
 
 .intern-periods .intern-period-box {
   margin: 0;
-  padding: 8px 16px;
-  border: 1px solid #31373d;
-  border-radius: 4px;
-  background-color: #161b22;
+  padding: 12px 18px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-warm);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.intern-periods .intern-period-box:hover {
+  background-color: var(--bg-surface-hover);
 }
 
 .intern-periods p {
   margin: 2px 0;
+}
+
+.intern-periods .intern-period-box p:first-child {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.intern-periods .intern-period-box p:last-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--accent-warm);
 }

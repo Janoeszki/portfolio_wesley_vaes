@@ -315,39 +315,54 @@ export const SYNTRAPXL_SKILLS: SyntraCategory[] = [
     title: 'Frontend',
     open: true,
     items: [
-      { name: 'JavaScript (JS)', proficiency: 'untrained' },
-      { name: 'Angular', proficiency: 'untrained' },
+      {
+        name: 'JavaScript (JS)',
+        level: 2,
+        proofLabel: 'Dungeon Delver',
+        proofHref: 'https://dungeon-delver-janoeszki.vercel.app/',
+      },
+      {
+        name: 'Angular',
+        level: 3,
+        proofLabel: 'Storms & Dragons',
+        proofHref: 'https://janoeszki.github.io/storms-and-dragons/',
+      },
     ],
   },
   {
     title: 'Backend',
     items: [
-      { name: 'PHP (OOP)', proficiency: 'untrained' },
-      { name: 'Laravel (basiskennis)', proficiency: 'untrained' },
+      { name: 'PHP (OOP)', level: 0 },
+      { name: 'Laravel (basiskennis)', level: 0 },
       {
         name: 'Databases',
         children: [
-          { name: 'Ontwerp', proficiency: 'untrained' },
-          { name: 'Normalisatie', proficiency: 'expert' },
-          { name: 'SQL/ MySQL / Relatieve databestanden', proficiency: 'trained' },
+          { name: 'Ontwerp', level: 0 },
+          { name: 'Normalisatie', level: 4 },
+          { name: 'SQL / MySQL / Relatieve databestanden', level: 2 },
         ],
       },
-      { name: "API's & REST-integratie", proficiency: 'untrained' },
+      { name: "API's & REST-integratie", level: 0 },
     ],
   },
   {
     title: 'AI & Automation',
     items: [
-      { name: 'AI Automation', proficiency: 'untrained' },
-      { name: 'Agent Orchestration & Harnessing', proficiency: 'untrained' },
-      { name: 'Forward Deployed Engineering', proficiency: 'untrained' },
+      { name: 'AI Automation', level: 1 },
+      {
+        name: 'Agent Orchestration & Harnessing',
+        level: 3,
+        proofLabel: "Santa's Workshop",
+        proofHref: 'https://janoeszki.github.io/antigravity_three.js_santa-workshop/',
+      },
+      { name: 'Forward Deployed Engineering', level: 0 },
     ],
   },
   {
     title: 'Methodologie',
     items: [
-      { name: 'Agile & Scrum', proficiency: 'trained' },
-      { name: 'Prince2', proficiency: 'untrained' },
+      { name: 'Agile & Scrum', level: 2 },
+      { name: 'Prince2', level: 0 },
     ],
   },
 ];

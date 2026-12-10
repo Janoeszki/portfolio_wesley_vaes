@@ -84,27 +84,44 @@ describe('Education', () => {
     expect(dbNested?.length).toBe(3);
   });
 
-  it('should render proficiency badges badge-u, badge-t, and badge-e in SyntraPXL', async () => {
+  it('should render the 4-pip Quest Log legend, category counters, rank labels, and proof links', async () => {
     const fixture = TestBed.createComponent(Education);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
     const legendLabels = Array.from(
-      el.querySelectorAll('.quest-legend .quest-legend-label'),
+      el.querySelectorAll('.quest-legend .quest-legend-item > span:last-child'),
     ).map((node) => node.textContent?.trim());
     expect(legendLabels).toEqual(['Queued', 'Started', 'Practiced', 'Proven', 'Mastered']);
 
     const syntraAccordion = el.querySelectorAll('.accordion')[2];
-    const untrained = syntraAccordion.querySelectorAll('.badge-u');
-    const trained = syntraAccordion.querySelectorAll('.badge-t');
-    const expert = syntraAccordion.querySelectorAll('.badge-e');
+    const progressCounters = Array.from(
+      syntraAccordion.querySelectorAll('.quest-cat-progress'),
+    ).map((node) => node.textContent?.trim());
+    expect(progressCounters).toEqual(['2/2 active', '2/6 active', '2/3 active', '1/2 active']);
 
-    expect(untrained.length).toBeGreaterThan(0);
-    expect(trained.length).toBeGreaterThan(0);
-    expect(expert.length).toBeGreaterThan(0);
+    const meters = Array.from(syntraAccordion.querySelectorAll('.quest-meter'));
+    expect(meters.length).toBeGreaterThan(0);
+    for (const meter of meters) {
+      expect(meter.querySelectorAll('.quest-pip').length).toBe(4);
+    }
 
-    expect(untrained[0].textContent?.trim()).toBe('Untrained');
-    expect(trained[0].textContent?.trim()).toBe('Trained');
-    expect(expert[0].textContent?.trim()).toBe('Expert');
+    const labels = Array.from(syntraAccordion.querySelectorAll('.quest-label')).map((node) =>
+      node.textContent?.trim(),
+    );
+    expect(labels).toContain('Queued');
+    expect(labels).toContain('Started');
+    expect(labels).toContain('Practiced');
+    expect(labels).toContain('Proven');
+    expect(labels).toContain('Mastered');
+
+    const proofLinks = Array.from(
+      syntraAccordion.querySelectorAll<HTMLAnchorElement>('a.quest-proof'),
+    );
+    expect(proofLinks.length).toBe(3);
+    for (const link of proofLinks) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+    }
   });
 });

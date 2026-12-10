@@ -43,12 +43,12 @@
       <div class="quest-legend" aria-label="Skill progress legend">
         @for (rank of questLegend; track rank.level) {
         <span class="quest-legend-item" [title]="rank.description">
-          <span class="quest-legend-label">{{ rank.label }}</span>
           <span class="quest-pips" aria-hidden="true">
             @for (pip of pipSlots; track pip) {
             <span class="quest-pip" [class.is-filled]="pip <= rank.level"></span>
             }
           </span>
+          <span>{{ rank.label }}</span>
         </span>
         }
       </div>
@@ -66,18 +66,57 @@
             <ul class="quest-list">
               @for (skill of category.items; track skill.name) {
               <li>
-                {{ skill.name }}
-                @if (skill.proficiency; as level) {
-                <span [class]="badges[level].cssClass">{{ badges[level].label }}</span>
-                }
+                <div class="quest-skill-row">
+                  <span class="quest-skill-info">
+                    <span>{{ skill.name }}</span>
+                    @if (skill.proofLabel && skill.proofHref) {
+                    <a class="quest-proof" [href]="skill.proofHref" target="_blank" rel="noopener noreferrer">
+                      {{ skill.proofLabel }}
+                    </a>
+                    }
+                  </span>
+                  @if (skill.level !== undefined) {
+                  <span class="quest-meter"
+                    [attr.aria-label]="skill.name + ': ' + skill.level + ' of 4, ' + questRanks[skill.level].label">
+                    <span class="quest-pips" aria-hidden="true">
+                      @for (pip of pipSlots; track pip) {
+                      <span class="quest-pip" [class.is-filled]="pip <= skill.level"></span>
+                      }
+                    </span>
+                    <span class="quest-label" [class.is-mastered]="skill.level === 4">
+                      {{ questRanks[skill.level].label }}
+                    </span>
+                  </span>
+                  }
+                </div>
+
                 @if (skill.children?.length) {
                 <ul class="quest-sublist">
                   @for (child of skill.children; track child.name) {
                   <li>
-                    {{ child.name }}
-                    @if (child.proficiency; as level) {
-                    <span [class]="badges[level].cssClass">{{ badges[level].label }}</span>
-                    }
+                    <div class="quest-skill-row">
+                      <span class="quest-skill-info">
+                        <span>{{ child.name }}</span>
+                        @if (child.proofLabel && child.proofHref) {
+                        <a class="quest-proof" [href]="child.proofHref" target="_blank" rel="noopener noreferrer">
+                          {{ child.proofLabel }}
+                        </a>
+                        }
+                      </span>
+                      @if (child.level !== undefined) {
+                      <span class="quest-meter"
+                        [attr.aria-label]="child.name + ': ' + child.level + ' of 4, ' + questRanks[child.level].label">
+                        <span class="quest-pips" aria-hidden="true">
+                          @for (pip of pipSlots; track pip) {
+                          <span class="quest-pip" [class.is-filled]="pip <= child.level"></span>
+                          }
+                        </span>
+                        <span class="quest-label" [class.is-mastered]="child.level === 4">
+                          {{ questRanks[child.level].label }}
+                        </span>
+                      </span>
+                      }
+                    </div>
                   </li>
                   }
                 </ul>

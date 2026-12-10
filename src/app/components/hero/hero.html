@@ -1,0 +1,14 @@
+<section class="hero">
+  <h1 id="aboutme">{{ hero.title }}</h1>
+  <p>{{ hero.intro }}</p>
+
+  <h2 class="h2">{{ hero.periodsHeading }}</h2>
+  <div class="intern-periods">
+    @for (period of hero.periods; track period.title) {
+      <div class="intern-period-box">
+        <p>{{ period.title }}</p>
+        <p>{{ period.period }}</p>
+      </div>
+    }
+  </div>
+</section>

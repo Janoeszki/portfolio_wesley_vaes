@@ -1,0 +1,123 @@
+body {
+  background-color: #0d1117;
+  color: #e6edf3;
+  font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+}
+
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1,
+h2,
+.h1,
+.h2 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+p {
+  margin-top: 10px;
+  margin-bottom: 12px;
+  color: #c9d1d9;
+  max-width: 72ch;
+  line-height: 1.6;
+}
+
+.line {
+  border-top: 1px solid #31373d;
+  margin: 48px 0 24px;
+}
+
+.badge,
+.badge-u,
+.badge-t,
+.badge-e {
+  display: inline-block;
+  padding: 0.3em 0.6em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+
+.badge {
+  background-color: #12261e;
+  color: #56d364;
+  border: 1px solid #238636;
+}
+
+.badge-u {
+  background-color: #1c2128;
+  color: #8b949e;
+  border: 1px solid #30363d;
+}
+
+.badge-t {
+  background-color: #2a1d15;
+  color: #f0883e;
+  border: 1px solid #9e4b10;
+}
+
+.badge-e {
+  background-color: #13233a;
+  color: #8ab4f8;
+  border: 1px solid #385a8c;
+}
+
+.btn {
+  background-color: #162238;
+  color: #8ab4f8;
+  border: 1px solid #385a8c;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  color: #ffffff;
+  background-color: #213556;
+  border: 1px solid #8ab4f8;
+}
+
+.card {
+  width: 21rem;
+  background-color: #161b22;
+  color: #e6edf3;
+  border: 1px solid #31373d;
+  border-radius: 4px;
+}
+
+.card-image {
+  max-width: 100%;
+  margin-bottom: 12px;
+  border-radius: 3px;
+}
+
+.card-body > ul,
+.accordion-body > ul {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+li {
+  margin-left: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: #e6edf3;
+}
+
+[id="aboutme"],
+[id="skills"],
+[id="projects"],
+[id="education"] {
+  scroll-margin-top: 72px;
+}

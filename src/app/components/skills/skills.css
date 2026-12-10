@@ -1,0 +1,11 @@
+.skills {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1.25rem;
+}

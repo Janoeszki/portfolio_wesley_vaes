@@ -1,21 +1,70 @@
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.education-col {
+  min-width: 0;
+}
+
+.education-col .h2:first-child {
+  margin-top: 0.5rem;
+}
+
 .accordion {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
 .accordion-item {
-  color: #e6edf3;
-  background-color: #161b22;
-  border: 1px solid #31373d;
-  padding: 4px 12px;
+  color: var(--text-primary, #e6edf3);
+  background-color: var(--bg-surface, #161b22);
+  border: 1px solid var(--border-subtle, #31373d);
+  border-radius: var(--radius-card, 8px);
+  padding: 8px 14px;
   width: 100%;
-  max-width: 680px;
+  transition: border-color 0.2s ease;
+}
+
+.accordion-item[open] {
+  border-color: var(--accent-primary-border, #385a8c);
 }
 
 .accordion-header {
   padding-top: 4px;
   padding-bottom: 4px;
+  font-family: var(--font-display, inherit);
+  font-weight: 600;
+  color: var(--text-primary, #e6edf3);
   cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.accordion-header:hover {
+  color: var(--accent-primary, #8ab4f8);
+}
+
+.accordion-body > span {
+  display: inline-block;
+  margin: 4px 0 8px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.85rem;
+  color: var(--accent-warm, #f0883e);
+}
+
+.accordion-body li {
+  color: var(--text-secondary, #c9d1d9);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+  .education-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
 }

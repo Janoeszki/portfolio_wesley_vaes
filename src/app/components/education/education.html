@@ -3,76 +3,82 @@
 
   <h2 id="education" class="h1">Educatie &amp; Traject</h2>
 
-  @for (group of accordionGroups; track group.groupName) {
-    <h3 class="h2">{{ group.heading }}</h3>
-    <div class="accordion">
-      @for (entry of group.entries; track entry.header) {
-        <details
-          class="accordion-item"
-          [attr.name]="group.groupName"
-          [open]="entry.open ?? false"
-        >
-          <summary class="accordion-header">{{ entry.header }}</summary>
+  <div class="education-grid">
+    <div class="education-col">
+      @for (group of accordionGroups; track group.groupName) {
+        <h3 class="h2">{{ group.heading }}</h3>
+        <div class="accordion">
+          @for (entry of group.entries; track entry.header) {
+            <details
+              class="accordion-item"
+              [attr.name]="group.groupName"
+              [open]="entry.open ?? false"
+            >
+              <summary class="accordion-header">{{ entry.header }}</summary>
 
-          <div class="accordion-body">
-            @if (entry.subtitle) {
-              <span>{{ entry.subtitle }}</span>
-            }
-            <ul>
-              @for (item of entry.items; track item.label) {
-                <li>
-                  {{ item.label }}
-                  @if (item.children?.length) {
-                    <ul>
-                      @for (child of item.children; track child) {
-                        <li>{{ child }}</li>
+              <div class="accordion-body">
+                @if (entry.subtitle) {
+                  <span>{{ entry.subtitle }}</span>
+                }
+                <ul>
+                  @for (item of entry.items; track item.label) {
+                    <li>
+                      {{ item.label }}
+                      @if (item.children?.length) {
+                        <ul>
+                          @for (child of item.children; track child) {
+                            <li>{{ child }}</li>
+                          }
+                        </ul>
                       }
-                    </ul>
+                    </li>
                   }
-                </li>
-              }
-            </ul>
-          </div>
-        </details>
+                </ul>
+              </div>
+            </details>
+          }
+        </div>
       }
     </div>
-  }
 
-  <h3 class="h2">SyntraPXL</h3>
-  <div class="accordion">
-    @for (category of syntraSkills; track category.title) {
-      <details
-        class="accordion-item"
-        [attr.name]="'syntrapxl'"
-        [open]="category.open ?? false"
-      >
-        <summary class="accordion-header">{{ category.title }}</summary>
+    <div class="education-col">
+      <h3 class="h2">SyntraPXL</h3>
+      <div class="accordion">
+        @for (category of syntraSkills; track category.title) {
+          <details
+            class="accordion-item"
+            [attr.name]="'syntrapxl'"
+            [open]="category.open ?? false"
+          >
+            <summary class="accordion-header">{{ category.title }}</summary>
 
-        <div class="accordion-body">
-          <ul>
-            @for (skill of category.items; track skill.name) {
-              <li>
-                {{ skill.name }}
-                @if (skill.proficiency; as level) {
-                  <span [class]="badges[level].cssClass">{{ badges[level].label }}</span>
-                }
-                @if (skill.children?.length) {
-                  <ul>
-                    @for (child of skill.children; track child.name) {
-                      <li>
-                        {{ child.name }}
-                        @if (child.proficiency; as level) {
-                          <span [class]="badges[level].cssClass">{{ badges[level].label }}</span>
-                        }
-                      </li>
+            <div class="accordion-body">
+              <ul>
+                @for (skill of category.items; track skill.name) {
+                  <li>
+                    {{ skill.name }}
+                    @if (skill.proficiency; as level) {
+                      <span [class]="badges[level].cssClass">{{ badges[level].label }}</span>
                     }
-                  </ul>
+                    @if (skill.children?.length) {
+                      <ul>
+                        @for (child of skill.children; track child.name) {
+                          <li>
+                            {{ child.name }}
+                            @if (child.proficiency; as level) {
+                              <span [class]="badges[level].cssClass">{{ badges[level].label }}</span>
+                            }
+                          </li>
+                        }
+                      </ul>
+                    }
+                  </li>
                 }
-              </li>
-            }
-          </ul>
-        </div>
-      </details>
-    }
+              </ul>
+            </div>
+          </details>
+        }
+      </div>
+    </div>
   </div>
 </section>

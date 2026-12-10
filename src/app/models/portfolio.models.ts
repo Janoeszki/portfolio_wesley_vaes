@@ -37,8 +37,27 @@ export interface InternPeriod {
   period: string;
 }
 
-export interface HeroData {
+export interface WorkflowStep {
+  step: string;
   title: string;
+  detail: string;
+  accent?: 'teal' | 'warm';
+}
+
+export interface TechStackGroup {
+  title: string;
+  icon: string;
+  items: string[];
+}
+
+export interface HeroData {
+  eyebrow: string;
+  title: string;
+  headline: string;
+  summary: string;
+  workflowHeading: string;
+  workflowSteps: WorkflowStep[];
+  techStackGroups: TechStackGroup[];
   intro: string;
   periodsHeading: string;
   periods: InternPeriod[];
@@ -55,12 +74,15 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
+export type ProjectCategory = 'Alle' | 'AI & 3D' | 'Web & Angular' | 'Basis';
+
 export interface Project {
   title: string;
+  category: Exclude<ProjectCategory, 'Alle'>;
   badge: string;
   descriptions: string[];
-  imageSrc: string;
-  imageAlt: string;
+  imageSrc?: string;
+  imageAlt?: string;
   linkUrl: string;
   linkLabel: string;
 }

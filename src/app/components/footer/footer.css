@@ -7,13 +7,17 @@ footer.navbar {
 }
 
 footer .nav {
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
   border-top: 1px solid var(--border-subtle);
   width: 100%;
   justify-content: space-evenly;
   align-items: center;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+footer .nav li {
+  margin-left: 0;
 }
 
 footer .nav a {
@@ -28,4 +32,14 @@ footer .nav a:hover,
 footer .nav a:focus-visible {
   color: var(--accent-primary);
   border: 2px solid var(--accent-primary);
+}
+
+@media (max-width: 600px) {
+  footer.navbar {
+    padding-top: 40px;
+  }
+
+  footer .nav {
+    gap: 0.5rem 0.75rem;
+  }
 }

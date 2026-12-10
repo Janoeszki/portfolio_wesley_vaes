@@ -99,3 +99,17 @@
   border-radius: var(--radius-btn);
   border: 1px solid var(--border-subtle);
 }
+
+@media (max-width: 600px) {
+  .image-popup-overlay {
+    padding: 0.75rem;
+  }
+
+  .image-popup-content {
+    max-width: 96vw;
+  }
+
+  .image-popup-body {
+    padding: 0.5rem;
+  }
+}

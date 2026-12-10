@@ -23,7 +23,16 @@ export class ProjectsCarousel {
 
   protected readonly activeCategory = signal<ProjectCategory>('Alle');
   protected readonly currentPage = signal(1);
+  protected readonly slideDirection = signal<'next' | 'prev'>('next');
+  protected readonly slideTick = signal(0);
   protected readonly selectedProject = signal<Project | null>(null);
+
+  // Alternate between two identical keyframes per direction so CSS slides re-trigger on every page change.
+  protected readonly gridSlideClass = computed(() =>
+    this.slideTick() === 0
+      ? ''
+      : `slide-${this.slideDirection()}-${this.slideTick() % 2}`,
+  );
 
   protected readonly filteredProjects = computed(() => {
     const active = this.activeCategory();
@@ -60,21 +69,38 @@ export class ProjectsCarousel {
 
   protected selectCategory(category: ProjectCategory): void {
     this.activeCategory.set(category);
+    this.slideDirection.set('next');
     this.currentPage.set(1);
+    this.slideTick.update((n) => n + 1);
   }
 
   protected prevPage(): void {
+    if (!this.canGoPrev()) {
+      return;
+    }
+    this.slideDirection.set('prev');
     this.currentPage.update((page) => Math.max(1, page - 1));
+    this.slideTick.update((n) => n + 1);
   }
 
   protected nextPage(): void {
+    if (!this.canGoNext()) {
+      return;
+    }
+    this.slideDirection.set('next');
     const total = this.totalPages();
     this.currentPage.update((page) => Math.min(total, page + 1));
+    this.slideTick.update((n) => n + 1);
   }
 
   protected goToPage(page: number): void {
     const clamped = Math.min(this.totalPages(), Math.max(1, page));
+    if (clamped === this.currentPage()) {
+      return;
+    }
+    this.slideDirection.set(clamped > this.currentPage() ? 'next' : 'prev');
     this.currentPage.set(clamped);
+    this.slideTick.update((n) => n + 1);
   }
 
   protected onCardClick(event: MouseEvent, project: Project): void {

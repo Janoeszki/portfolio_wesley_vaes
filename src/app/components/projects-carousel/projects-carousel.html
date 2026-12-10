@@ -24,8 +24,9 @@
     </div>
   </div>
 
-  <div class="projects-grid">
-    @for (project of paginatedProjects(); track project.title) {
+  <div class="projects-stage">
+    <div [class]="gridSlideClass() ? 'projects-grid ' + gridSlideClass() : 'projects-grid'">
+      @for (project of paginatedProjects(); track project.title) {
       <article
         class="card project-card"
         [class.is-previewable]="!!project.imageSrc"
@@ -68,7 +69,8 @@
           </a>
         </div>
       </article>
-    }
+      }
+    </div>
   </div>
 
   @if (totalPages() > 1) {

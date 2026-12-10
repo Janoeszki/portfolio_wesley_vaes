@@ -1,15 +1,26 @@
-export type ProficiencyLevel = 'untrained' | 'trained' | 'expert';
+export type QuestLevel = 0 | 1 | 2 | 3 | 4;
 
-export interface ProficiencyBadge {
+export interface QuestRank {
+  level: QuestLevel;
   label: string;
-  cssClass: 'badge-u' | 'badge-t' | 'badge-e';
+  description: string;
 }
 
-export const PROFICIENCY_BADGES: Record<ProficiencyLevel, ProficiencyBadge> = {
-  untrained: { label: 'Untrained', cssClass: 'badge-u' },
-  trained: { label: 'Trained', cssClass: 'badge-t' },
-  expert: { label: 'Expert', cssClass: 'badge-e' },
+export const QUEST_RANKS: Record<QuestLevel, QuestRank> = {
+  0: { level: 0, label: 'Queued', description: 'Upcoming in SyntraPXL' },
+  1: { level: 1, label: 'Started', description: 'Theory and first exercises' },
+  2: { level: 2, label: 'Practiced', description: 'Applied in class assignments' },
+  3: { level: 3, label: 'Proven', description: 'Shipped in a live project or exam' },
+  4: { level: 4, label: 'Mastered', description: 'Independent core strength' },
 };
+
+export const QUEST_RANK_LIST: readonly QuestRank[] = [
+  QUEST_RANKS[0],
+  QUEST_RANKS[1],
+  QUEST_RANKS[2],
+  QUEST_RANKS[3],
+  QUEST_RANKS[4],
+];
 
 export interface NavLink {
   label: string;
@@ -97,7 +108,9 @@ export interface AccordionEntry {
 
 export interface SyntraSkillItem {
   name: string;
-  proficiency?: ProficiencyLevel;
+  level?: QuestLevel;
+  proofLabel?: string;
+  proofHref?: string;
   children?: SyntraSkillItem[];
 }
 

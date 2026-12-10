@@ -7,6 +7,10 @@
   margin-bottom: 1.25rem;
 }
 
+.projects-header > div {
+  min-width: 0;
+}
+
 .projects-header .h1 {
   margin-top: 0;
   margin-bottom: 0.35rem;
@@ -69,6 +73,7 @@
 .project-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
   overflow: hidden;
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -162,6 +167,7 @@
 .project-card .btn-primary {
   align-self: flex-start;
   margin-top: auto;
+  max-width: 100%;
 }
 
 .projects-pagination {
@@ -186,5 +192,11 @@
 @media (max-width: 600px) {
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-filter-btn,
+  .pagination-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
   }
 }

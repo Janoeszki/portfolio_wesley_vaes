@@ -113,6 +113,10 @@
   color: var(--accent-warm);
 }
 
+.workflow-copy {
+  min-width: 0;
+}
+
 .workflow-copy strong {
   display: block;
   font-size: 0.85rem;
@@ -156,5 +160,20 @@
 @media (max-width: 860px) {
   .bento-stack {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .bento-tile {
+    padding: 1rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
   }
 }

@@ -23,6 +23,8 @@ describe('Skills', () => {
       'Werkplekleren & Stageprofiel',
     );
     expect(el.querySelector('.internship-intro')?.textContent?.trim()).toBe(HERO_DATA.intro);
+    expect(el.querySelector('.internship-eyebrow')).toBeNull();
+    expect(el.querySelector('.internship-hours')).toBeNull();
 
     const boxes = el.querySelectorAll('.intern-periods .intern-period-box');
     expect(boxes.length).toBe(2);

@@ -89,6 +89,11 @@ describe('Education', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
+    const legendLabels = Array.from(
+      el.querySelectorAll('.quest-legend .quest-legend-label'),
+    ).map((node) => node.textContent?.trim());
+    expect(legendLabels).toEqual(['Queued', 'Started', 'Practiced', 'Proven', 'Mastered']);
+
     const syntraAccordion = el.querySelectorAll('.accordion')[2];
     const untrained = syntraAccordion.querySelectorAll('.badge-u');
     const trained = syntraAccordion.querySelectorAll('.badge-t');

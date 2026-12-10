@@ -7,6 +7,9 @@ describe('Navbar', () => {
   let host: HTMLElement;
 
   beforeEach(async () => {
+    localStorage.removeItem('portfolio-theme');
+    document.documentElement.removeAttribute('data-theme');
+
     await TestBed.configureTestingModule({
       imports: [Navbar],
     }).compileComponents();
@@ -14,6 +17,11 @@ describe('Navbar', () => {
     fixture = TestBed.createComponent(Navbar);
     fixture.detectChanges();
     host = fixture.nativeElement as HTMLElement;
+  });
+
+  afterEach(() => {
+    localStorage.removeItem('portfolio-theme');
+    document.documentElement.removeAttribute('data-theme');
   });
 
   it('renders brand as span (not h1), avatar, nav links, and omits monogram and availability badge', () => {
@@ -126,5 +134,29 @@ describe('Navbar', () => {
         expect(anchor.getAttribute('rel')).toBeNull();
       }
     });
+  });
+
+  it('toggles between dark and light theme and persists selection in localStorage', () => {
+    const themeBtn = host.querySelector<HTMLButtonElement>('button.theme-toggle')!;
+    expect(themeBtn).toBeTruthy();
+    expect(themeBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(themeBtn.textContent?.trim()).toBe('Licht');
+    expect(document.documentElement.getAttribute('data-theme')).toBeNull();
+
+    themeBtn.click();
+    fixture.detectChanges();
+
+    expect(themeBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(themeBtn.textContent?.trim()).toBe('Donker');
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    expect(localStorage.getItem('portfolio-theme')).toBe('light');
+
+    themeBtn.click();
+    fixture.detectChanges();
+
+    expect(themeBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(themeBtn.textContent?.trim()).toBe('Licht');
+    expect(document.documentElement.getAttribute('data-theme')).toBeNull();
+    expect(localStorage.getItem('portfolio-theme')).toBe('dark');
   });
 });

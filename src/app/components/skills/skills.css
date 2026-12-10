@@ -4,9 +4,9 @@
 }
 
 .internship-band {
-  background-color: var(--bg-surface, #161b22);
-  border: 1px solid var(--accent-warm-border, #9e4b10);
-  border-radius: var(--radius-card, 8px);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-warm-border);
+  border-radius: var(--radius-card);
   padding: 1.5rem;
 }
 
@@ -20,12 +20,12 @@
 
 .internship-eyebrow {
   display: inline-block;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-warm, #f0883e);
+  color: var(--accent-warm);
 }
 
 .internship-header .h1 {
@@ -34,20 +34,20 @@
 }
 
 .internship-hours {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-badge, 4px);
-  background-color: var(--accent-warm-tint, #2a1d15);
-  color: var(--accent-warm, #f0883e);
-  border: 1px solid var(--accent-warm-border, #9e4b10);
+  border-radius: var(--radius-badge);
+  background-color: var(--accent-warm-tint);
+  color: var(--accent-warm);
+  border: 1px solid var(--accent-warm-border);
 }
 
 .internship-intro {
   margin-top: 0.25rem;
   margin-bottom: 1rem;
-  color: var(--text-secondary, #c9d1d9);
+  color: var(--text-secondary);
 }
 
 .intern-periods {
@@ -60,10 +60,10 @@
 .intern-period-box {
   margin: 0;
   padding: 12px 16px;
-  border: 1px solid var(--border-subtle, #31373d);
-  border-left: 3px solid var(--accent-warm, #f0883e);
-  border-radius: var(--radius-card, 8px);
-  background-color: var(--bg-canvas, #0d1117);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-warm);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-canvas);
 }
 
 .intern-period-box p {
@@ -72,13 +72,13 @@
 
 .intern-period-box p:first-child {
   font-size: 0.875rem;
-  color: var(--text-secondary, #c9d1d9);
+  color: var(--text-secondary);
 }
 
 .intern-period-box p:last-child {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--accent-warm, #f0883e);
+  color: var(--accent-warm);
 }
 
 #skills {
@@ -93,30 +93,7 @@
 }
 
 .skill-cards .card {
-  background-color: var(--bg-canvas, #0d1117);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.skill-cards .card:hover {
-  border-color: var(--accent-primary, #8ab4f8);
-  background-color: var(--bg-surface-hover, #1c2433);
-}
-
-.skill-cards .card-title {
-  font-family: var(--font-display, inherit);
-  font-weight: 600;
-  color: var(--accent-primary, #8ab4f8);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.skill-cards li {
-  color: var(--text-secondary, #c9d1d9);
-}
-
-.skill-cards .card {
+  background-color: var(--bg-canvas);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 

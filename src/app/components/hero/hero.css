@@ -16,9 +16,11 @@
 }
 
 .bento-tile {
-  background-color: var(--bg-surface, #161b22);
-  border: 1px solid var(--border-subtle, #31373d);
-  border-radius: var(--radius-card, 8px);
+  min-width: 0;
+  overflow-wrap: break-word;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
   padding: 1.25rem;
 }
 
@@ -29,12 +31,12 @@
 }
 
 .hero-eyebrow {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-primary, #8ab4f8);
+  color: var(--accent-primary);
 }
 
 .bento-bio h1 {
@@ -44,7 +46,7 @@
 }
 
 .hero-headline {
-  color: var(--text-primary, #e6edf3);
+  color: var(--text-primary);
   font-weight: 600;
   font-size: 1.05rem;
   margin-top: 0;
@@ -52,7 +54,7 @@
 }
 
 .hero-summary {
-  color: var(--text-secondary, #c9d1d9);
+  color: var(--text-secondary);
   margin-top: 0;
   margin-bottom: 1.25rem;
 }
@@ -66,14 +68,14 @@
 .workflow-heading,
 .stack-title {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display, inherit);
+  font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--accent-warm, #f0883e);
+  color: var(--accent-warm);
 }
 
 .stack-title {
-  color: var(--accent-primary, #8ab4f8);
+  color: var(--accent-primary);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -83,31 +85,76 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  padding: 12px 18px;
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-warm);
-  border-radius: var(--radius-card);
-  background-color: var(--bg-surface);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
-.intern-periods .intern-period-box:hover {
-  background-color: var(--bg-surface-hover);
+.workflow-step {
+  margin-left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-btn);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.workflow-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  padding-top: 2px;
+}
+
+.workflow-num.is-warm {
+  color: var(--accent-warm);
+}
+
+.workflow-copy strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.workflow-copy p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-badge);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .bento-top {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 860px) {
   .bento-stack {
     grid-template-columns: 1fr;
   }
-}
-
-.intern-periods .intern-period-box p:first-child {
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-}
-
-.intern-periods .intern-period-box p:last-child {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--accent-warm);
 }

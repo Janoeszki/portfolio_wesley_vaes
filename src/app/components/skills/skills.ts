@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SKILL_CATEGORIES } from '../../data/portfolio.data';
+import { HERO_DATA, SKILL_CATEGORIES } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-skills',
@@ -8,5 +8,6 @@ import { SKILL_CATEGORIES } from '../../data/portfolio.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Skills {
+  protected readonly hero = HERO_DATA;
   protected readonly categories = SKILL_CATEGORIES;
 }

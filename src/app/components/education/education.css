@@ -1,3 +1,18 @@
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.education-col {
+  min-width: 0;
+}
+
+.education-col .h2:first-child {
+  margin-top: 0.5rem;
+}
+
 .accordion {
   display: flex;
   flex-direction: column;

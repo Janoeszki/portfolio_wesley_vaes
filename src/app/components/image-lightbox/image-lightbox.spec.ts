@@ -4,6 +4,7 @@ import { ImageLightbox } from './image-lightbox';
 
 const MOCK_PROJECT: Project = {
   title: 'SyntraPXL bal',
+  category: 'Basis',
   badge: 'Scratch Project',
   descriptions: ['Een opdracht waarbij wij bewegende voorwerpen diende in te stellen.'],
   imageSrc: 'assets/syntrapxl_bal.png',

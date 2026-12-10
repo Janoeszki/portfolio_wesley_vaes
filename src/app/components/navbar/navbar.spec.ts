@@ -31,8 +31,18 @@ describe('Navbar', () => {
     expect(navLinks[0].classList.contains('active')).toBe(true);
     expect(navLinks[0].getAttribute('aria-current')).toBe('page');
 
-    const badge = host.querySelector('.badge');
+    const badge = host.querySelector<HTMLAnchorElement>('a.badge');
+    expect(badge?.tagName).toBe('A');
+    expect(badge?.getAttribute('href')).toBe('#internship');
     expect(badge?.textContent?.trim()).toBe(PORTFOLIO_PROFILE.availabilityBadge);
+  });
+
+  it('updates activeSection when availability badge link is clicked', () => {
+    const badge = host.querySelector<HTMLAnchorElement>('a.badge')!;
+    badge.click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.activeSection()).toBe('#internship');
   });
 
   it('toggles mobile collapse menu and updates aria-expanded', () => {

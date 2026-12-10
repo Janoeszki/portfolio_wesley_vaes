@@ -42,7 +42,7 @@ body {
 }
 
 section {
-  max-width: 960px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -155,6 +155,24 @@ p {
   outline-offset: 2px;
 }
 
+.btn-ghost {
+  --bs-btn-bg: var(--accent-primary-tint, #13233a);
+  --bs-btn-color: var(--accent-primary, #8ab4f8);
+  --bs-btn-border-color: var(--accent-primary-border, #385a8c);
+  --bs-btn-hover-bg: var(--bg-surface-hover, #213556);
+  --bs-btn-hover-color: var(--text-primary, #ffffff);
+  --bs-btn-hover-border-color: var(--accent-primary, #8ab4f8);
+  background-color: var(--accent-primary-tint, #13233a);
+  color: var(--accent-primary, #8ab4f8);
+  border: 1px solid var(--accent-primary-border, #385a8c);
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-surface-hover, #213556);
+  border-color: var(--accent-primary, #8ab4f8);
+  color: var(--text-primary, #ffffff);
+}
+
 .card {
   width: 21rem;
   background-color: var(--bg-surface);
@@ -188,6 +206,7 @@ a {
 [id="aboutme"],
 [id="skills"],
 [id="projects"],
+[id="internship"],
 [id="education"] {
   scroll-margin-top: 72px;
 }

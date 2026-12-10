@@ -106,3 +106,13 @@
 .dropdown-item:focus-visible {
   background-color: transparent;
 }
+
+.badge-link {
+  cursor: pointer;
+  transition: filter 0.15s ease, border-color 0.15s ease;
+}
+
+.badge-link:hover,
+.badge-link:focus-visible {
+  filter: brightness(1.12);
+}

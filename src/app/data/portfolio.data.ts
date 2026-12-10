@@ -18,10 +18,10 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Over mij', href: '#aboutme', active: true },
-  { label: 'Skills & Tools', href: '#skills' },
+  { label: 'Overzicht', href: '#aboutme', active: true },
   { label: 'Projecten', href: '#projects' },
-  { label: 'Educatie & Traject', href: '#education' },
+  { label: 'Werkplekleren', href: '#internship' },
+  { label: 'Traject', href: '#education' },
 ];
 
 export const CONTACT_LINKS: ContactLink[] = [
@@ -50,7 +50,62 @@ export const CONTACT_LINKS: ContactLink[] = [
 ];
 
 export const HERO_DATA: HeroData = {
-  title: 'Wesley Vaes - Full Stack & AI Automation Developer in opleiding',
+  eyebrow: 'Full Stack & AI Automation Developer',
+  title: 'Wesley Vaes - Full Stack & AI Automation Developer',
+  headline: 'Van idee naar betrouwbare code, versterkt door AI-orchestratie.',
+  summary:
+    'Student Full Stack & AI Automation Developer aan SyntraPXL met focus op Angular, Node.js, MySQL en agent-gedreven workflows. Ik bouw praktische, onderhoudbare webproducten met heldere UX.',
+  workflowHeading: 'Werkwijze & AI Harnessing',
+  workflowSteps: [
+    {
+      step: '01',
+      title: 'Architect-model',
+      detail: 'Zwaarder redeneermodel zet architectuur en stappenplan uit (Scrum, Trello, Obsidian).',
+      accent: 'teal',
+    },
+    {
+      step: '02',
+      title: 'Building Crew',
+      detail: 'Uitvoering met Antigravity, Gemini, ChatGPT en lokale Ollama-modellen in VS Code & Warp.',
+      accent: 'teal',
+    },
+    {
+      step: '03',
+      title: 'Verificatie & Deploy',
+      detail: 'Kwaliteitscontrole via Vitest, Insomnia, TablePlus en human.md naar GitHub Pages & Vercel.',
+      accent: 'warm',
+    },
+  ],
+  techStackGroups: [
+    {
+      title: 'Frontend & 3D',
+      icon: 'fa-solid fa-code',
+      items: ['Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'Three.js'],
+    },
+    {
+      title: 'Backend & Data',
+      icon: 'fa-solid fa-database',
+      items: ['Node.js', 'MySQL', 'TablePlus', 'Insomnia', 'PHP (OOP)', 'REST API'],
+    },
+    {
+      title: 'Tools, Platforms & AI Agents',
+      icon: 'fa-solid fa-gears',
+      items: [
+        'Git & GitHub',
+        'VS Code',
+        'Warp',
+        'Vite / Vitest',
+        'Vercel',
+        'Ollama',
+        'Antigravity',
+        'Gemini',
+        'ChatGPT',
+        'Trello',
+        'Obsidian',
+        'Scrum',
+      ],
+    },
+  ],
   intro:
     'Voor mijn opleiding ben ik op zoek naar een periode van werkplekleren. In de periode van 29 maart tot en met 14 mei ben ik fulltime beschikbaar om gedurende 235 uur praktijkervaring op te doen op uw werkvloer, mee te draaien met de dagelijkse werking en uw team te ondersteunen.',
   periodsHeading: 'Periode van werkplekleren',
@@ -113,51 +168,42 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'SyntraPXL bal',
-    badge: 'Scratch Project',
+    title: 'Dungeon Delver - Chronicles of Phusza',
+    category: 'AI & 3D',
+    badge: 'Antigravity & Three.js',
     descriptions: [
-      'Een opdracht waarbij wij bewegende voorwerpen diende in te stellen.',
+      'Een tweede opdracht met Antigravity in Three.js. Ook hier maakte ik gebruik van Architect & Building Crew methodiek.',
     ],
-    imageSrc: 'assets/syntrapxl_bal.png',
-    imageAlt: 'SyntraPXL bal Scratch-project',
-    linkUrl: 'https://scratch.mit.edu/projects/1384123061/',
-    linkLabel: 'Speel SyntraPXL Bal op Scratch',
+    imageSrc: 'assets/dungeon-delver_template.png',
+    imageAlt: 'Dungeon Delver - Chronicles of Phusza project',
+    linkUrl: 'https://dungeon-delver-janoeszki.vercel.app/',
+    linkLabel: 'Speel Dungeon Delver - Chronicles of Phusza',
   },
   {
-    title: 'Witch Hunt',
-    badge: 'Scratch Project',
+    title: "Santa's Workshop",
+    category: 'AI & 3D',
+    badge: 'Antigravity & Three.js',
     descriptions: [
-      'Een opdracht waarbij we een object diende te koppelen aan een besturingsinput. Daarnaast diende wij ook een snelheidswijziging van voorwerpen te configureren.',
+      'De eerste opdracht met Antigravity in Three.js. Om dit project tot stand te brengen zorgde ik ervoor dat een zwaar Agentmodel een plan opmaakte, om deze vervolgens door andere, lichtere modellen, te laten uitvoeren.',
     ],
-    imageSrc: 'assets/witch_hunt.png',
-    imageAlt: 'Witch Hunt Scratch-project',
-    linkUrl: 'https://scratch.mit.edu/projects/1384920378/',
-    linkLabel: 'Speel Witch Hunt op Scratch',
+    imageSrc: 'assets/santa-workshop_template.png',
+    imageAlt: "Santa's Workshop project",
+    linkUrl: 'https://janoeszki.github.io/antigravity_three.js_santa-workshop/',
+    linkLabel: "Bezoek Santa's Workshop",
   },
   {
-    title: 'Halloween Inschrijvingspagina',
-    badge: 'HTML & CSS',
+    title: 'Storms & Dragons',
+    category: 'Web & Angular',
+    badge: 'Angular & TypeScript',
     descriptions: [
-      'Één van de eerste opdrachten die wij kregen om HTML & CSS in te oefenen.',
+      'Angular-opdracht met twee componenten: actuele datum, tijd en live weerdata naast de Chinese horoscoop en het bijhorende element.',
     ],
-    imageSrc: 'assets/halloween_inschrijvingspagina_template.png',
-    imageAlt: 'Halloween Inschrijvingspagina opdracht',
-    linkUrl: 'https://janoeszki.github.io/halloween_inschrijvingsform/',
-    linkLabel: 'Bezoek de inschrijvingspagina!',
-  },
-  {
-    title: 'Polestar6 Pre-Order Website',
-    badge: 'HTML & CSS',
-    descriptions: [
-      'Onze eerste échte Compound Exercise: Maak een webpagina aan met een inschrijvingsformulier.',
-    ],
-    imageSrc: 'assets/polestar6_template.png',
-    imageAlt: 'Polestar6 pre-order website opdracht',
-    linkUrl: 'https://janoeszki.github.io/polestar6/',
-    linkLabel: 'Bekijk Polestar6 live demo',
+    linkUrl: 'https://janoeszki.github.io/storms-and-dragons/',
+    linkLabel: 'Bekijk Storms & Dragons live',
   },
   {
     title: 'Examen - Griezelnacht',
+    category: 'Web & Angular',
     badge: 'HTML, CSS & Bootstrap',
     descriptions: [
       'Examen Fundamentals & tooling, voor deze opdracht diende wij een webpagina uit te werken voor een griezelnacht gebruikmakende van alles wat we geleerd hebben.',
@@ -169,26 +215,52 @@ export const PROJECTS: Project[] = [
     linkLabel: 'Bekijk de Griezelnacht webpagina!',
   },
   {
-    title: "Santa's Workshop",
-    badge: 'Antigravity & Three.js',
+    title: 'Polestar6 Pre-Order Website',
+    category: 'Web & Angular',
+    badge: 'HTML & CSS',
     descriptions: [
-      'De eerste opdracht met Antigravity in Three.js. Om dit project tot stand te brengen zorgde ik ervoor dat een zwaar Agentmodel een plan opmaakte, om deze vervolgens door andere, lichtere modellen, te laten uitvoeren.',
+      'Onze eerste échte Compound Exercise: Maak een webpagina aan met een inschrijvingsformulier.',
     ],
-    imageSrc: 'assets/santa-workshop_template.png',
-    imageAlt: "Santa's Workshop project",
-    linkUrl: 'https://janoeszki.github.io/antigravity_three.js_santa-workshop/',
-    linkLabel: "Bezoek Santa's Workshop",
+    imageSrc: 'assets/polestar6_template.png',
+    imageAlt: 'Polestar6 pre-order website opdracht',
+    linkUrl: 'https://janoeszki.github.io/polestar6/',
+    linkLabel: 'Bekijk Polestar6 live demo',
   },
   {
-    title: 'Dungeon Delver - Chronicles of Phusza',
-    badge: 'Antigravity & Three.js',
+    title: 'Halloween Inschrijvingspagina',
+    category: 'Web & Angular',
+    badge: 'HTML & CSS',
     descriptions: [
-      'Een tweede opdracht met Antigravity in Three.js. Ook hier maakte ik gebruik van Architect & Building Crew methodiek.',
+      'Één van de eerste opdrachten die wij kregen om HTML & CSS in te oefenen.',
     ],
-    imageSrc: 'assets/dungeon-delver_template.png',
-    imageAlt: 'Dungeon Delver - Chronicles of Phusza project',
-    linkUrl: 'https://dungeon-delver-janoeszki.vercel.app/',
-    linkLabel: 'Speel Dungeon Delver - Chronicles of Phusza',
+    imageSrc: 'assets/halloween_inschrijvingspagina_template.png',
+    imageAlt: 'Halloween Inschrijvingspagina opdracht',
+    linkUrl: 'https://janoeszki.github.io/halloween_inschrijvingsform/',
+    linkLabel: 'Bezoek de inschrijvingspagina!',
+  },
+  {
+    title: 'Witch Hunt',
+    category: 'Basis',
+    badge: 'Scratch Project',
+    descriptions: [
+      'Een opdracht waarbij we een object diende te koppelen aan een besturingsinput. Daarnaast diende wij ook een snelheidswijziging van voorwerpen te configureren.',
+    ],
+    imageSrc: 'assets/witch_hunt.png',
+    imageAlt: 'Witch Hunt Scratch-project',
+    linkUrl: 'https://scratch.mit.edu/projects/1384920378/',
+    linkLabel: 'Speel Witch Hunt op Scratch',
+  },
+  {
+    title: 'SyntraPXL bal',
+    category: 'Basis',
+    badge: 'Scratch Project',
+    descriptions: [
+      'Een opdracht waarbij wij bewegende voorwerpen diende in te stellen.',
+    ],
+    imageSrc: 'assets/syntrapxl_bal.png',
+    imageAlt: 'SyntraPXL bal Scratch-project',
+    linkUrl: 'https://scratch.mit.edu/projects/1384123061/',
+    linkLabel: 'Speel SyntraPXL Bal op Scratch',
   },
 ];
 

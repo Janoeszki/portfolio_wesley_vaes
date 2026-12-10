@@ -1,66 +1,74 @@
 <section class="projects">
   <div class="line"></div>
 
-  <h2 id="projects" class="h1">Projecten &amp; Opdrachten</h2>
+  <div class="projects-header">
+    <div>
+      <h2 id="projects" class="h1">Projecten &amp; Opdrachten</h2>
+      <p class="projects-subtitle">
+        Gekoppeld werk uit SyntraPXL en GitHub, filterbaar per domein. Klik op een projectkaart met preview voor een grotere weergave.
+      </p>
+    </div>
 
-  <div id="carouselMultiple" class="carousel slide">
-    <div class="carousel-viewport">
-      <div class="carousel-inner" [style.transform]="'translateX(-' + translateX() + 'px)'">
-        @for (project of projects; track project.title; let i = $index) {
-          <div #carouselItem class="carousel-item" [class.active]="i === currentIndex()">
-            <div
-              class="card"
-              role="button"
-              tabindex="0"
-              (click)="onCardClick($event, project)"
-              (keydown)="onCardKeydown($event, project)"
+    <div class="project-filters" role="group" aria-label="Filter projecten op categorie">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="project-filter-btn"
+          [class.is-active]="activeCategory() === category"
+          [attr.aria-pressed]="activeCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }} ({{ categoryCounts()[category] }})
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="projects-grid">
+    @for (project of filteredProjects(); track project.title) {
+      <article
+        class="card project-card"
+        [class.is-previewable]="!!project.imageSrc"
+        [attr.role]="project.imageSrc ? 'button' : null"
+        [attr.tabindex]="project.imageSrc ? 0 : null"
+        (click)="onCardClick($event, project)"
+        (keydown)="onCardKeydown($event, project)"
+      >
+        @if (project.imageSrc) {
+          <div class="project-thumb-wrap">
+            <img
+              class="project-thumb"
+              [src]="project.imageSrc"
+              [alt]="project.imageAlt ?? project.title"
+              loading="lazy"
             >
-              <div class="card-body">
-                <div class="card-badges">
-                  <span class="badge-e">{{ project.badge }}</span>
-                </div>
-                <h5 class="card-title">{{ project.title }}</h5>
-                @for (desc of project.descriptions; track desc) {
-                  <p class="card-text">{{ desc }}</p>
-                }
-                <img class="card-image" [src]="project.imageSrc" [alt]="project.imageAlt">
-                <a
-                  [href]="project.linkUrl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                >
-                  {{ project.linkLabel }}
-                </a>
-              </div>
-            </div>
+          </div>
+        } @else {
+          <div class="project-placeholder" aria-hidden="true">
+            <i class="fa-brands fa-angular" aria-hidden="true"></i>
+            <span>{{ project.badge }}</span>
           </div>
         }
-      </div>
-    </div>
 
-    <div class="carousel-controls">
-      <button
-        class="btn-icon btn-sm"
-        type="button"
-        [disabled]="!canGoPrev()"
-        (click)="prev()"
-        style="--bs-carousel-control-icon-width: 1rem;"
-      >
-        <span class="carousel-icon-prev" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button
-        class="btn-icon btn-sm"
-        type="button"
-        [disabled]="!canGoNext()"
-        (click)="next()"
-        style="--bs-carousel-control-icon-width: 1rem;"
-      >
-        <span class="carousel-icon-next" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
+        <div class="card-body">
+          <div class="card-badges">
+            <span class="badge-e">{{ project.badge }}</span>
+          </div>
+          <h5 class="card-title">{{ project.title }}</h5>
+          @for (desc of project.descriptions; track desc) {
+            <p class="card-text">{{ desc }}</p>
+          }
+          <a
+            [href]="project.linkUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            {{ project.linkLabel }}
+          </a>
+        </div>
+      </article>
+    }
   </div>
 </section>
 

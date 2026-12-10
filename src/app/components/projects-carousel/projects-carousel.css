@@ -1,38 +1,40 @@
-#carouselMultiple {
-  --bs-carousel-items: 3;
-  --bs-carousel-items-gap: 1rem;
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.carousel-viewport {
-  overflow: hidden;
-  width: 100%;
-}
-
-#carouselMultiple .carousel-inner {
-  position: relative;
+.projects-header {
   display: flex;
-  gap: var(--bs-carousel-items-gap, 1rem);
-  transition: transform 0.45s ease-in-out;
-  overflow: visible;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
 }
 
-#carouselMultiple .carousel-item {
-  display: flex;
-  float: none;
-  margin-right: 0;
-  flex: 0 0 calc((100% - (var(--bs-carousel-items, 3) - 1) * var(--bs-carousel-items-gap, 1rem)) / var(--bs-carousel-items, 3));
-  transition: none;
+.projects-header .h1 {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
 }
 
-#carouselMultiple .card {
-  width: 100%;
-  height: 100%;
+.projects-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary, #c9d1d9);
+}
+
+.project-filters {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.project-filter-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-btn, 6px);
+  border: 1px solid var(--border-subtle, #31373d);
+  background-color: var(--bg-surface, #161b22);
+  color: var(--text-secondary, #c9d1d9);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 #carouselMultiple .card:hover,
@@ -43,26 +45,29 @@
   outline: none;
 }
 
-#carouselMultiple .card-body {
+.project-filter-btn.is-active {
+  background-color: var(--accent-primary, #8ab4f8);
+  border-color: var(--accent-primary, #8ab4f8);
+  color: var(--bg-canvas, #0d1117);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-card {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
-}
-
-.card-badges .badge-u,
-.card-badges .badge-e {
-  margin-right: 0;
-}
-
-#carouselMultiple .card-image {
-  display: none;
+.project-card.is-previewable {
+  cursor: pointer;
 }
 
 #carouselMultiple .card-title {
@@ -78,21 +83,17 @@
   text-decoration: underline;
 }
 
-#carouselMultiple .btn-primary {
-  align-self: flex-start;
-  margin-top: auto;
+.project-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.carousel-controls {
+.project-placeholder {
+  aspect-ratio: 16 / 10;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.btn-icon {
-  display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 2.5rem;
@@ -112,19 +113,11 @@
   color: var(--bg-canvas);
 }
 
-.btn-icon:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.carousel-icon-prev,
-.carousel-icon-next {
-  width: var(--bs-carousel-control-icon-width, 1rem);
-  height: var(--bs-carousel-control-icon-width, 1rem);
-  display: inline-block;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
+.project-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
 }
 
 .carousel-icon-prev {
@@ -143,14 +136,11 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230E151B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E");
 }
 
-@media (max-width: 900px) {
-  #carouselMultiple {
-    --bs-carousel-items: 2 !important;
-  }
+.project-card .card-text {
+  font-size: 0.9rem;
 }
 
-@media (max-width: 600px) {
-  #carouselMultiple {
-    --bs-carousel-items: 1 !important;
-  }
+.project-card .btn-primary {
+  align-self: flex-start;
+  margin-top: auto;
 }

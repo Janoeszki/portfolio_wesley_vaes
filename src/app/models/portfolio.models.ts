@@ -38,10 +38,8 @@ export interface InternPeriod {
 }
 
 export interface WorkflowStep {
-  step: string;
   title: string;
   detail: string;
-  accent?: 'teal' | 'warm';
 }
 
 export interface TechStackGroup {
@@ -51,9 +49,7 @@ export interface TechStackGroup {
 }
 
 export interface HeroData {
-  eyebrow: string;
   title: string;
-  headline: string;
   summary: string;
   workflowHeading: string;
   workflowSteps: WorkflowStep[];

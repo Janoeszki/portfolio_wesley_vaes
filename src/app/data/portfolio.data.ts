@@ -50,30 +50,22 @@ export const CONTACT_LINKS: ContactLink[] = [
 ];
 
 export const HERO_DATA: HeroData = {
-  eyebrow: 'Full Stack & AI Automation Developer',
   title: 'Wesley Vaes - Full Stack & AI Automation Developer',
-  headline: 'Van idee naar betrouwbare code, versterkt door AI-orchestratie.',
   summary:
-    'Student Full Stack & AI Automation Developer aan SyntraPXL met focus op Angular, Node.js, MySQL en agent-gedreven workflows. Ik bouw praktische, onderhoudbare webproducten met heldere UX.',
-  workflowHeading: 'Werkwijze & AI Harnessing',
+    'Student Full Stack & AI Automation Developer aan SyntraPXL. Ik werk met Angular, Node.js, MySQL en AI-tooling zoals Antigravity en Ollama, en zoek een stageplek om mee te draaien in een echt ontwikkelteam.',
+  workflowHeading: 'Hoe ik werk',
   workflowSteps: [
     {
-      step: '01',
-      title: 'Architect-model',
-      detail: 'Zwaarder redeneermodel zet architectuur en stappenplan uit (Scrum, Trello, Obsidian).',
-      accent: 'teal',
+      title: 'Eerst plannen',
+      detail: 'Een groter redeneermodel werkt de structuur uit; taken houd ik bij in Trello en Obsidian volgens Scrum.',
     },
     {
-      step: '02',
-      title: 'Building Crew',
-      detail: 'Uitvoering met Antigravity, Gemini, ChatGPT en lokale Ollama-modellen in VS Code & Warp.',
-      accent: 'teal',
+      title: 'Bouwen met agents',
+      detail: 'Lichtere modellen voeren deelstappen uit in VS Code en Warp via Antigravity, Gemini, ChatGPT en lokale Ollama-modellen.',
     },
     {
-      step: '03',
-      title: 'Verificatie & Deploy',
-      detail: 'Kwaliteitscontrole via Vitest, Insomnia, TablePlus en human.md naar GitHub Pages & Vercel.',
-      accent: 'warm',
+      title: 'Nakijken en online zetten',
+      detail: 'Testen met Vitest, API- en databankchecks in Insomnia en TablePlus, en deploy via GitHub Pages en Vercel.',
     },
   ],
   techStackGroups: [

@@ -8,8 +8,18 @@
       height="50"
     >
 
-    <span class="brand-monogram" aria-hidden="true">WV<span class="brand-dot">.</span></span>
     <span class="navbar-brand">{{ profile.name }}</span>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleMenu()"
+      aria-controls="navbarNavDropdown"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
     <div class="collapse navbar-collapse" [class.show]="isMenuOpen()" id="navbarNavDropdown">
       <ul class="navbar-nav">
@@ -55,18 +65,5 @@
         </li>
       </ul>
     </div>
-
-    <a class="badge badge-link" href="#internship" (click)="selectSection('#internship')">{{ profile.availabilityBadge }}</a>
-
-    <button
-      class="navbar-toggler"
-      type="button"
-      (click)="toggleMenu()"
-      aria-controls="navbarNavDropdown"
-      [attr.aria-expanded]="isMenuOpen()"
-      aria-label="Toggle navigation"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
   </div>
 </nav>

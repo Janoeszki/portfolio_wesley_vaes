@@ -12,33 +12,11 @@
   object-fit: cover;
 }
 
-.brand-monogram {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  margin-right: 10px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-btn);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  flex-shrink: 0;
-}
-
-.brand-dot {
-  color: var(--accent-primary);
-}
-
 .navbar.sticky-top.navbar-expand-lg {
   background-color: var(--bg-canvas);
   flex-direction: row;
   justify-content: space-evenly;
-  padding: 0.5rem 0.75rem 0.5rem 16px;
+  padding: 0.5rem 1rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -46,6 +24,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   color: var(--text-primary);
+  margin-right: auto;
 }
 
 .navbar.sticky-top.navbar-expand-lg .nav-link {
@@ -73,76 +52,11 @@
   border: 2px solid var(--accent-primary);
 }
 
-@media (max-width: 991.98px) {
-  .navbar.sticky-top.navbar-expand-lg {
-    padding: 0.5rem 0.75rem;
-  }
-
-  .navbar .container-fluid {
-    gap: 0.5rem;
-    align-items: center;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .avatar-img,
-  .brand-monogram,
-  .navbar-brand {
-    order: 1;
-  }
-
-  .navbar-toggler {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .badge-link {
-    order: 3;
-    flex-basis: 100%;
-    width: fit-content;
-    max-width: 100%;
-    margin-right: 0;
-    white-space: normal;
-    text-align: left;
-  }
-
-  .navbar-collapse {
-    order: 4;
-    flex-basis: 100%;
-    padding-top: 0.5rem;
-  }
-
+@media (max-width: 992px) {
   .navbar-expand-lg .navbar-nav {
     width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-  }
-
-  .dropdown-menu.show {
-    position: static;
-    width: 100%;
-    margin-top: 0.25rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .avatar-img {
-    width: 40px;
-    height: 40px;
-    margin-right: 6px;
-  }
-
-  .brand-monogram {
-    width: 30px;
-    height: 30px;
-    font-size: 0.85rem;
-    margin-right: 6px;
-  }
-
-  .navbar.sticky-top.navbar-expand-lg .navbar-brand {
-    font-size: 1rem;
-    margin-right: 0;
+    padding-top: 0.5rem;
+    justify-content: space-evenly;
   }
 }
 
@@ -171,14 +85,4 @@
 .dropdown-item:hover,
 .dropdown-item:focus-visible {
   background-color: transparent;
-}
-
-.badge-link {
-  cursor: pointer;
-  transition: filter 0.15s ease, border-color 0.15s ease;
-}
-
-.badge-link:hover,
-.badge-link:focus-visible {
-  filter: brightness(1.12);
 }

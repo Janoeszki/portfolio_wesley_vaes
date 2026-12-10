@@ -3,46 +3,9 @@
   flex-direction: column;
 }
 
-.internship-band {
-  min-width: 0;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--accent-warm-border);
-  border-radius: var(--radius-card);
-  padding: 1.5rem;
-}
-
-.internship-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.internship-eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-warm);
-}
-
-.internship-header .h1 {
-  margin-top: 0.25rem;
+.internship-section .h1 {
+  margin-top: 0;
   margin-bottom: 0.5rem;
-}
-
-.internship-hours {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-badge);
-  background-color: var(--accent-warm-tint);
-  color: var(--accent-warm);
-  border: 1px solid var(--accent-warm-border);
 }
 
 .internship-intro {
@@ -59,13 +22,11 @@
 }
 
 .intern-period-box {
-  min-width: 0;
   margin: 0;
   padding: 12px 16px;
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-warm);
   border-radius: var(--radius-card);
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-surface);
 }
 
 .intern-period-box p {
@@ -95,8 +56,7 @@
 }
 
 .skill-cards .card {
-  min-width: 0;
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-surface);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -117,19 +77,4 @@
 
 .skill-cards li {
   color: var(--text-secondary);
-}
-
-@media (max-width: 600px) {
-  .internship-band {
-    padding: 1rem;
-  }
-
-  .intern-periods,
-  .skill-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .internship-hours {
-    white-space: normal;
-  }
 }

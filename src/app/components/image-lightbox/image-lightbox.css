@@ -6,12 +6,16 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background-color: rgba(8, 13, 18, 0.85);
-  backdrop-filter: blur(3px);
+  background-color: rgba(8, 13, 18, 0.58);
+  backdrop-filter: blur(2px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+:host-context([data-theme="light"]) .image-popup-overlay {
+  background-color: rgba(17, 24, 39, 0.32);
 }
 
 .image-popup-overlay.is-open {
@@ -24,15 +28,20 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  max-width: min(860px, 92vw);
-  max-height: 90vh;
+  max-width: min(760px, calc(100vw - 2rem));
+  max-height: calc(100vh - 5.75rem);
   width: fit-content;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
   transform: scale(0.95);
   transition: transform 0.2s ease;
   overflow: hidden;
+}
+
+.image-popup-content.is-anchored {
+  position: fixed;
+  margin: 0;
 }
 
 .image-popup-overlay.is-open .image-popup-content {
@@ -92,7 +101,7 @@
 .image-popup-img {
   display: block;
   max-width: 100%;
-  max-height: calc(90vh - 5.5rem);
+  max-height: calc(100vh - 10.5rem);
   width: auto;
   height: auto;
   object-fit: contain;

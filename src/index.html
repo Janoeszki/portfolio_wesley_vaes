@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0E151B">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var isLight = saved === 'light' || (!saved && prefersLight);
+        if (isLight) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#E6E9EE');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>Portfolio | Vaes Wesley</title>
   <base href="./">
   <link rel="icon" type="image/x-icon" href="favicon.ico">

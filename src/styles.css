@@ -4,6 +4,7 @@
   --bg-surface: #16212B;
   --bg-surface-hover: #1D2C3A;
   --border-subtle: #263544;
+  --border-strong: #58728A;
 
   --text-primary: #EEF3F6;
   --text-secondary: #A6B8C7;
@@ -38,31 +39,32 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-canvas: #F4F6F8;
-  --bg-surface: #FFFFFF;
-  --bg-surface-hover: #EAEFF5;
-  --border-subtle: #D6DEE6;
+  --bg-canvas: #E6E9EE;
+  --bg-surface: #F1F3F6;
+  --bg-surface-hover: #DCE2EA;
+  --border-subtle: #B6C2CF;
+  --border-strong: #7B8A9C;
 
   --text-primary: #111827;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-secondary: #334155;
+  --text-muted: #475569;
 
   --accent-primary: #1D4ED8;
   --accent-primary-hover: #1E40AF;
-  --accent-primary-tint: #EAF0FE;
-  --accent-primary-border: #A5C0FA;
+  --accent-primary-tint: #DCE6FA;
+  --accent-primary-border: #8EB0F2;
 
-  --accent-warm: #9A4A0B;
-  --accent-warm-tint: #FEF3E2;
-  --accent-warm-border: #E5B77B;
+  --accent-warm: #8F4208;
+  --accent-warm-tint: #F6E5CE;
+  --accent-warm-border: #CFA063;
 
-  --status-available-bg: #E6F6EC;
-  --status-available-fg: #166534;
-  --status-available-border: #86EFAC;
+  --status-available-bg: #D8F0E1;
+  --status-available-fg: #14532D;
+  --status-available-border: #6EC891;
 
-  --status-untrained-bg: #EDF2F7;
-  --status-untrained-fg: #475569;
-  --status-untrained-border: #CBD5E1;
+  --status-untrained-bg: #DFE5EC;
+  --status-untrained-fg: #334155;
+  --status-untrained-border: #A8B5C4;
 }
 
 html,

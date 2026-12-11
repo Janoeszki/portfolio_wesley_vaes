@@ -89,6 +89,7 @@
           {{ page }}
         </button>
       }
+      <span class="pagination-status" aria-live="polite">{{ currentPage() }} / {{ totalPages() }}</span>
       <button type="button" class="pagination-btn" [disabled]="!canGoNext()" (click)="nextPage()">
         Volgende
       </button>

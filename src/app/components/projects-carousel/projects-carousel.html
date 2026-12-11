@@ -96,4 +96,8 @@
   }
 </section>
 
-<app-image-lightbox [project]="selectedProject()" (closed)="onLightboxClosed()" />
+<app-image-lightbox
+  [project]="selectedProject()"
+  [anchorElement]="selectedAnchor()"
+  (closed)="onLightboxClosed()"
+/>

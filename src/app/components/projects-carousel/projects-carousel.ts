@@ -26,6 +26,7 @@ export class ProjectsCarousel {
   protected readonly slideDirection = signal<'next' | 'prev'>('next');
   protected readonly slideTick = signal(0);
   protected readonly selectedProject = signal<Project | null>(null);
+  protected readonly selectedAnchor = signal<HTMLElement | null>(null);
 
   // Alternate between two identical keyframes per direction so CSS slides re-trigger on every page change.
   protected readonly gridSlideClass = computed(() =>
@@ -112,6 +113,7 @@ export class ProjectsCarousel {
       return;
     }
     this.lastTriggerCard = event.currentTarget as HTMLElement | null;
+    this.selectedAnchor.set(this.lastTriggerCard);
     this.selectedProject.set(project);
   }
 
@@ -126,12 +128,14 @@ export class ProjectsCarousel {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       this.lastTriggerCard = event.currentTarget as HTMLElement | null;
+      this.selectedAnchor.set(this.lastTriggerCard);
       this.selectedProject.set(project);
     }
   }
 
   protected onLightboxClosed(): void {
     this.selectedProject.set(null);
+    this.selectedAnchor.set(null);
     this.lastTriggerCard?.focus();
     this.lastTriggerCard = null;
   }

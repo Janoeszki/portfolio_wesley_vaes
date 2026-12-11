@@ -84,7 +84,7 @@ body {
 }
 
 main {
-  animation: pageFadeIn 0.35s ease-out both;
+  animation: pageFadeIn 0.35s ease-out;
 }
 
 @keyframes pageFadeIn {
@@ -94,7 +94,7 @@ main {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 

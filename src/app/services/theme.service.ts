@@ -1,16 +1,17 @@
-import { Injectable, computed, effect, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 
 export type PortfolioTheme = 'dark' | 'light';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly storageKey = 'portfolio-theme';
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly theme = signal<PortfolioTheme>(this.readInitialTheme());
   readonly isLight = computed(() => this.theme() === 'light');
 
   constructor() {
-    // Sync data-theme attribute, browser theme-color meta, and localStorage on every change.
+    // Sync data-theme and browser theme-color without persisting until the user chooses a mode.
     effect(() => {
       const current = this.theme();
       if (typeof document !== 'undefined') {
@@ -23,31 +24,57 @@ export class ThemeService {
 
         const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
         if (metaTheme) {
-          metaTheme.content = current === 'light' ? '#F4F6F8' : '#0E151B';
+          metaTheme.content = current === 'light' ? '#E6E9EE' : '#0E151B';
         }
       }
-
-      try {
-        localStorage.setItem(this.storageKey, current);
-      } catch {
-        // Ignore storage write errors in restricted browsing contexts.
-      }
     });
+
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+      const onSystemChange = (event: MediaQueryListEvent) => {
+        // Keep following OS theme changes until a manual choice is saved.
+        if (!this.readSavedTheme()) {
+          this.theme.set(event.matches ? 'light' : 'dark');
+        }
+      };
+
+      mediaQuery.addEventListener('change', onSystemChange);
+      this.destroyRef.onDestroy(() => mediaQuery.removeEventListener('change', onSystemChange));
+    }
   }
 
   toggle(): void {
-    this.theme.update((current) => (current === 'light' ? 'dark' : 'light'));
+    this.setTheme(this.theme() === 'light' ? 'dark' : 'light');
   }
 
   setTheme(mode: PortfolioTheme): void {
     this.theme.set(mode);
+    try {
+      localStorage.setItem(this.storageKey, mode);
+    } catch {
+      // Ignore storage write errors in restricted browsing contexts.
+    }
+  }
+
+  private readSavedTheme(): PortfolioTheme | null {
+    try {
+      const stored = localStorage.getItem(this.storageKey);
+      return stored === 'light' || stored === 'dark' ? stored : null;
+    } catch {
+      return null;
+    }
   }
 
   private readInitialTheme(): PortfolioTheme {
-    try {
-      return localStorage.getItem(this.storageKey) === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
+    const saved = this.readSavedTheme();
+    if (saved) {
+      return saved;
     }
+
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+
+    return 'dark';
   }
 }

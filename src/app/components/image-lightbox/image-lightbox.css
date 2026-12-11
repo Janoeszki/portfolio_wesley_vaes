@@ -39,11 +39,6 @@
   overflow: hidden;
 }
 
-.image-popup-content.is-anchored {
-  position: fixed;
-  margin: 0;
-}
-
 .image-popup-overlay.is-open .image-popup-content {
   transform: scale(1);
 }

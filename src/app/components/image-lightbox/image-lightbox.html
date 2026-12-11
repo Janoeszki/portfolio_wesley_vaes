@@ -8,13 +8,7 @@
   aria-labelledby="imagePopupTitle"
   (click)="onOverlayClick($event)"
 >
-  <div
-    #popupContent
-    class="image-popup-content"
-    [class.is-anchored]="popupPos() !== null"
-    [style.left]="popupPos()?.left ?? null"
-    [style.top]="popupPos()?.top ?? null"
-  >
+  <div class="image-popup-content">
     <div class="image-popup-header">
       <h5 id="imagePopupTitle" class="image-popup-title">{{ project()?.title ?? '' }}</h5>
       <button
@@ -34,7 +28,6 @@
           class="image-popup-img"
           [src]="current.imageSrc"
           [alt]="current.imageAlt"
-          (load)="onImageLoad()"
         >
       }
     </div>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { PROJECTS } from '../../data/portfolio.data';
 import { Project, ProjectCategory } from '../../models/portfolio.models';
 import { ImageLightbox } from '../image-lightbox/image-lightbox';
@@ -12,6 +12,8 @@ import { ImageLightbox } from '../image-lightbox/image-lightbox';
   styleUrl: './projects-carousel.css',
 })
 export class ProjectsCarousel {
+  private readonly destroyRef = inject(DestroyRef);
+
   protected readonly projects: Project[] = PROJECTS;
   protected readonly categories: readonly ProjectCategory[] = [
     'Alle',
@@ -19,7 +21,7 @@ export class ProjectsCarousel {
     'Web & Angular',
     'Basis',
   ];
-  protected readonly pageSize = 3;
+  protected readonly pageSize = signal(this.readPageSize());
 
   protected readonly activeCategory = signal<ProjectCategory>('Alle');
   protected readonly currentPage = signal(1);
@@ -43,7 +45,7 @@ export class ProjectsCarousel {
   });
 
   protected readonly totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.filteredProjects().length / this.pageSize)),
+    Math.max(1, Math.ceil(this.filteredProjects().length / this.pageSize())),
   );
 
   protected readonly pageNumbers = computed(() =>
@@ -51,8 +53,9 @@ export class ProjectsCarousel {
   );
 
   protected readonly paginatedProjects = computed(() => {
-    const start = (this.currentPage() - 1) * this.pageSize;
-    return this.filteredProjects().slice(start, start + this.pageSize);
+    const size = this.pageSize();
+    const start = (this.currentPage() - 1) * size;
+    return this.filteredProjects().slice(start, start + size);
   });
 
   protected readonly canGoPrev = computed(() => this.currentPage() > 1);
@@ -66,6 +69,44 @@ export class ProjectsCarousel {
   }));
 
   private lastTriggerCard: HTMLElement | null = null;
+
+  constructor() {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      const smallQuery = window.matchMedia('(max-width: 600px)');
+      const mediumQuery = window.matchMedia('(max-width: 900px)');
+      const syncPageSize = () => {
+        const nextSize = smallQuery.matches ? 1 : mediumQuery.matches ? 2 : 3;
+        if (nextSize === this.pageSize()) {
+          return;
+        }
+        // Keep the first currently visible project in view when the grid column count changes.
+        const firstVisibleIndex = (this.currentPage() - 1) * this.pageSize();
+        this.pageSize.set(nextSize);
+        const nextTotal = Math.max(1, Math.ceil(this.filteredProjects().length / nextSize));
+        const nextPage = Math.min(nextTotal, Math.floor(firstVisibleIndex / nextSize) + 1);
+        this.currentPage.set(nextPage);
+      };
+
+      smallQuery.addEventListener('change', syncPageSize);
+      mediumQuery.addEventListener('change', syncPageSize);
+      this.destroyRef.onDestroy(() => {
+        smallQuery.removeEventListener('change', syncPageSize);
+        mediumQuery.removeEventListener('change', syncPageSize);
+      });
+    }
+  }
+
+  private readPageSize(): number {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        return 1;
+      }
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        return 2;
+      }
+    }
+    return 3;
+  }
 
   protected selectCategory(category: ProjectCategory): void {
     this.activeCategory.set(category);

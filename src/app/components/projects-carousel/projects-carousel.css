@@ -229,6 +229,13 @@
   min-width: 2.25rem;
 }
 
+.pagination-status {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 900px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -244,6 +251,15 @@
   .pagination-btn {
     padding: 0.35rem 0.6rem;
     font-size: 0.75rem;
+  }
+
+  .pagination-page {
+    display: none;
+  }
+
+  .pagination-status {
+    display: inline-block;
+    padding: 0 0.4rem;
   }
 }
 

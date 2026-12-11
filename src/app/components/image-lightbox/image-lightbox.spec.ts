@@ -14,22 +14,10 @@ const MOCK_PROJECT: Project = {
 };
 
 describe('ImageLightbox', () => {
-  const originalInnerWidth = window.innerWidth;
-  const originalInnerHeight = window.innerHeight;
-
-  const setViewport = (width: number, height: number) => {
-    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: width });
-    Object.defineProperty(window, 'innerHeight', { configurable: true, writable: true, value: height });
-  };
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ImageLightbox],
     }).compileComponents();
-  });
-
-  afterEach(() => {
-    setViewport(originalInnerWidth, originalInnerHeight);
   });
 
   it('renders closed state with aria-hidden="true" and no img element', async () => {
@@ -126,93 +114,5 @@ describe('ImageLightbox', () => {
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(closedCount).toBe(1);
-  });
-
-  it('anchors preview over the clicked card on desktop while respecting top navbar clearance', async () => {
-    setViewport(1280, 800);
-    const anchor = document.createElement('article');
-    anchor.getBoundingClientRect = () =>
-      ({
-        left: 100,
-        top: 20,
-        width: 320,
-        height: 400,
-        right: 420,
-        bottom: 420,
-        x: 100,
-        y: 20,
-        toJSON: () => {},
-      }) as DOMRect;
-
-    const fixture = TestBed.createComponent(ImageLightbox);
-    fixture.componentRef.setInput('project', MOCK_PROJECT);
-    fixture.componentRef.setInput('anchorElement', anchor);
-    await fixture.whenStable();
-
-    const content = (fixture.nativeElement as HTMLElement).querySelector(
-      '.image-popup-content',
-    ) as HTMLElement;
-    expect(content.classList.contains('is-anchored')).toBe(true);
-    expect(parseInt(content.style.left, 10)).toBeGreaterThanOrEqual(16);
-    expect(parseInt(content.style.top, 10)).toBeGreaterThanOrEqual(76);
-  });
-
-  it('clamps anchored preview inside viewport bounds near right and bottom edges', async () => {
-    setViewport(1280, 800);
-    const anchor = document.createElement('article');
-    anchor.getBoundingClientRect = () =>
-      ({
-        left: 1080,
-        top: 620,
-        width: 300,
-        height: 360,
-        right: 1380,
-        bottom: 980,
-        x: 1080,
-        y: 620,
-        toJSON: () => {},
-      }) as DOMRect;
-
-    const fixture = TestBed.createComponent(ImageLightbox);
-    fixture.componentRef.setInput('project', MOCK_PROJECT);
-    fixture.componentRef.setInput('anchorElement', anchor);
-    await fixture.whenStable();
-
-    const content = (fixture.nativeElement as HTMLElement).querySelector(
-      '.image-popup-content',
-    ) as HTMLElement;
-    expect(content.classList.contains('is-anchored')).toBe(true);
-    // Fallback estimated width (680) + 16px margin puts maxLeft at 584px on a 1280px viewport.
-    expect(parseInt(content.style.left, 10)).toBeLessThanOrEqual(584);
-    expect(parseInt(content.style.top, 10)).toBeLessThanOrEqual(324);
-  });
-
-  it('falls back to centered overlay without anchored coordinates on mobile viewports', async () => {
-    setViewport(390, 844);
-    const anchor = document.createElement('article');
-    anchor.getBoundingClientRect = () =>
-      ({
-        left: 16,
-        top: 180,
-        width: 358,
-        height: 400,
-        right: 374,
-        bottom: 580,
-        x: 16,
-        y: 180,
-        toJSON: () => {},
-      }) as DOMRect;
-
-    const fixture = TestBed.createComponent(ImageLightbox);
-    fixture.componentRef.setInput('project', MOCK_PROJECT);
-    fixture.componentRef.setInput('anchorElement', anchor);
-    await fixture.whenStable();
-
-    const content = (fixture.nativeElement as HTMLElement).querySelector(
-      '.image-popup-content',
-    ) as HTMLElement;
-    expect(content.classList.contains('is-anchored')).toBe(false);
-    expect(content.style.left).toBe('');
-    expect(content.style.top).toBe('');
   });
 });

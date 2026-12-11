@@ -167,7 +167,7 @@
   width: 9px;
   height: 9px;
   border-radius: 2px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
 }
 
 .quest-pip.is-filled {
